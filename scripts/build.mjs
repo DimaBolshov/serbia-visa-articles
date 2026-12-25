@@ -148,7 +148,8 @@ async function buildArticle(file) {
 
   const m = new Marked({ gfm: true, renderer });
   const tokens = m.lexer(md);
-  const body = tokens.slice();
+  // The chat verification date is displayed in the page metadata; do not repeat it as a separate accordion.
+  const body = tokens.filter(t => !(t.type === "paragraph" && /^\*\*Практика чата проверена:\*\*\s*\d{2}\.\d{2}\.\d{4}\s*$/.test(t.raw.trim())));
   body.links = tokens.links;
   // Заголовок, вводный абзац и курсивная заметка об источниках выводим в шапке страницы, а не в тексте.
   const take = (pred) => {
