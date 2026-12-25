@@ -3,6 +3,8 @@
 
 **Читать онлайн:** https://visa-rus-serbia.pages.dev/
 
+Практика заявителей по страновым веткам проверена 25.12.2026 (сообщения 01–25.12.2026); добавлены гайды Черногории и Австралии (транзит). Официальные правила и опыт чата разделены.
+
 ## Статьи
 
 [Общие правила Шенгена и документы для подачи в Сербии](articles/schengen-common-rules-russians-serbia.md) · проверено 25.12.2026.
@@ -11,6 +13,8 @@
 
 | Название | Статья в репозитории | Категории | Gist |
 |---|---|---|---|
+| Визы в Черногорию для граждан России, проживающих в Сербии | [Гайд Черногории](articles/montenegro-tourist-visa-russians-serbia.md) | C · D · Digital nomad | — |
+| Транзитная виза Австралии subclass 771 | [Гайд Австралии](articles/australia-transit-visa-russians-serbia.md) | Транзит | — |
 | Туристическая виза на Кипр для граждан России, проживающих в Сербии | [articles/cyprus-tourist-visa-russians-serbia.md](articles/cyprus-tourist-visa-russians-serbia.md) | — | — |
 | Туристическая виза в Японию для граждан России, проживающих в Сербии | [articles/japan-tourist-visa-russians-serbia.md](articles/japan-tourist-visa-russians-serbia.md) | — | — |
 | Туристическая виза США (B-1/B-2) для граждан России, проживающих в Сербии | [articles/usa-tourist-visa-russians-serbia.md](articles/usa-tourist-visa-russians-serbia.md) | — | — |
