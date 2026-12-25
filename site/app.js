@@ -291,8 +291,7 @@
   const preferenceKey="visa-unique-consent-v1", tokenKey="visa-unique-token-v1";
   const lifetime=30*24*60*60*1000;
   const footer=document.querySelector(".site-footer .wrap");
-  const notice=document.querySelector(".site-notice");
-  if(!footer||!notice)return;
+  if(!footer)return;
   let sent=false,loadReady=document.readyState==="complete",pending=null,openedBySettings=false;
   let memoryChoice=null;
   const get=k=>{try{return localStorage.getItem(k);}catch{return null;}};
@@ -336,22 +335,21 @@
   controls.className="unique-consent";
   controls.id="unique-consent";
   controls.setAttribute("aria-labelledby","unique-consent-title");
-  controls.innerHTML=`<div class="wrap unique-consent-inner">
+  controls.innerHTML=`<div class="unique-consent-inner">
     <div><h2 id="unique-consent-title">Дополнительная статистика</h2>
     <p>По вашему желанию мы запомним случайный код браузера на 30 дней, чтобы считать повторные визиты. Без имени, IP-адреса, истории страниц и рекламы. Общий счётчик просмотров без кода работает независимо. Можно отказаться и изменить выбор внизу любой страницы.</p></div>
     <div class="unique-consent-actions"><button type="button" data-unique-choice="yes">Разрешить анонимную статистику</button><button type="button" data-unique-choice="no">Без статистики</button></div>
   </div>`;
   controls.hidden=true;
-  notice.insertAdjacentElement("afterend",controls);
   const settings=document.createElement("div");
   settings.className="unique-settings";
   settings.innerHTML=`<button type="button" class="unique-settings-button" aria-controls="unique-consent" aria-expanded="false">Настройки статистики</button><p class="unique-settings-state" role="status" aria-live="polite"></p>`;
-  footer.append(settings);
+  footer.append(settings,controls);
   const open=settings.querySelector("button"), status=settings.querySelector(".unique-settings-state");
   function update(message){
     if(message){status.textContent=message;return;}
     const flag=choice();
-    status.textContent=flag==="yes"?"Дополнительная статистика разрешена.":flag==="no"?"Дополнительная статистика отключена.":"Выбор ещё не сделан.";
+    status.textContent=flag==="yes"?"Дополнительная статистика разрешена.":flag==="no"?"Дополнительная статистика отключена.":"Дополнительная статистика выключена по умолчанию.";
   }
   function show(scroll=false){
     controls.hidden=false;open.setAttribute("aria-expanded","true");
@@ -397,7 +395,6 @@
   const initial=choice();
   if(initial!=="yes"){
     remove(tokenKey);
-    if(initial!=="no")show();
   }else if(!record())remove(tokenKey);
   update();
   if(!loadReady)window.addEventListener("load",()=>{loadReady=true;maybeSend();},{once:true});
