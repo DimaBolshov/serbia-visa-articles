@@ -1,7 +1,7 @@
 # serbia-visa-articles
 Статьи о визах и ВНЖ для граждан России, проживающих в Сербии
 
-**Читать онлайн:** https://dimabolshov.github.io/serbia-visa-articles/
+**Читать онлайн:** https://visa-rus-serbia.pages.dev/
 
 ## Статьи
 
