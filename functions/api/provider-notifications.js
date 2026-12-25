@@ -8,11 +8,12 @@ function reply(status, data) {
     "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"
   }});
 }
-function authorized(header, secret) {
-  if (typeof secret !== "string" || !/^[a-f0-9]{64}$/.test(secret) || typeof header !== "string" || !/^Bearer [a-f0-9]{64}$/.test(header)) return false;
-  const supplied = header.slice(7);
+async function authorized(header, expectedHash) {
+  if (typeof expectedHash !== "string" || !/^[a-f0-9]{64}$/.test(expectedHash) || typeof header !== "string" || !/^Bearer [a-f0-9]{64}$/.test(header)) return false;
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(header.slice(7)));
+  const supplied=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");
   let difference=0;
-  for(let i=0;i<64;i++) difference |= supplied.charCodeAt(i)^secret.charCodeAt(i);
+  for(let i=0;i<64;i++) difference |= supplied.charCodeAt(i)^expectedHash.charCodeAt(i);
   return difference===0;
 }
 async function readBody(req) {
@@ -32,7 +33,7 @@ async function readBody(req) {
 }
 export async function onRequest({request,env}) {
   if(request.method!=="POST" || new URL(request.url).origin!==ORIGIN ||
-      request.headers.has("Origin") || !authorized(request.headers.get("Authorization"),env.PROVIDER_NOTIFY_SECRET)) return reply(404,{ok:false});
+      request.headers.has("Origin") || !(await authorized(request.headers.get("Authorization"),env.PROVIDER_NOTIFY_HASH))) return reply(404,{ok:false});
   if(!env.FEEDBACK_DB) return reply(503,{ok:false});
   const body=await readBody(request);
   if(!body || typeof body!=="object" || Array.isArray(body)) return reply(400,{ok:false});
