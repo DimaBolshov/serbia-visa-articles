@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { onRequest } from '../functions/api/provider-notifications.js';
@@ -13,7 +14,7 @@ function fixture(){
   bind(...args){return {run:async()=>({success:true,meta:statement.run(...args)})}},
   all:async()=>({success:true,results:statement.all()})
  }}};
- return {sqlite,env:{FEEDBACK_DB:db,PROVIDER_NOTIFY_SECRET:secret}};
+ return {sqlite,env:{FEEDBACK_DB:db,PROVIDER_NOTIFY_HASH:createHash('sha256').update(secret).digest('hex')}};
 }
 async function req(env,payload,{token=secret,url=path,method='POST',origin=false}={}){
  const headers={'Content-Type':'application/json'};
@@ -24,7 +25,7 @@ async function req(env,payload,{token=secret,url=path,method='POST',origin=false
 test('private endpoint rejects all unauthenticated browser and preview access',async()=>{
  const {env}=fixture();
  for(const options of [{token:null},{token:'ab'.repeat(31)+'ac'},{method:'GET'},{origin:true},{url:'https://preview.pages.dev/api/provider-notifications'}])assert.equal((await req(env,{action:'list'},options)).status,404);
- assert.equal((await req({...env,PROVIDER_NOTIFY_SECRET:undefined},{action:'list'})).status,404);
+ assert.equal((await req({...env,PROVIDER_NOTIFY_HASH:undefined},{action:'list'})).status,404);
 });
 test('authorized list returns pending row without publishing and sent ack is idempotent',async()=>{
  const {env,sqlite}=fixture();

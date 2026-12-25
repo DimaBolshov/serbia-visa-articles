@@ -1,5 +1,5 @@
 // Install only in a PRIVATE standalone Google Apps Script project belonging to the owner.
-// In Script Properties set VISA_NOTIFY_SECRET (64 lowercase hexadecimal characters) and VISA_NOTIFY_TO (owner email).
+// In Script Properties set VISA_NOTIFY_TO (owner email); run prepareVisaNotifications() to create the private token and get its SHA-256 digest.
 // No Gmail inbox access: uses MailApp only. Do not share the project or print application data/secret.
 const ENDPOINT = "https://visa-rus-serbia.pages.dev/api/provider-notifications";
 const LABELS = {translator:"Переводчик",lawyer:"Юрист",visa_consultant:"Визовый консультант",other:"Другое"};
@@ -55,4 +55,12 @@ function sendVisaNotificationTest() {
   const to=props.getProperty("VISA_NOTIFY_TO");
   if(!to) throw new Error("Адрес владельца не задан");
   MailApp.sendEmail({to:to,subject:"Визовый справочник: проверка уведомлений",body:"Это тестовое уведомление. Заявок специалистов не создавали."});
+}
+
+function prepareVisaNotifications() {
+  const p=PropertiesService.getScriptProperties();
+  if(!p.getProperty("VISA_NOTIFY_TO")) throw new Error("Адрес владельца не задан");
+  if(!p.getProperty("VISA_NOTIFY_SECRET")) p.setProperty("VISA_NOTIFY_SECRET",(Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,""));
+  const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,p.getProperty("VISA_NOTIFY_SECRET"),Utilities.Charset.UTF_8).map(b=>(b&255).toString(16).padStart(2,"0")).join("");
+  console.log("VISA_NOTIFY_SHA256="+digest);
 }
