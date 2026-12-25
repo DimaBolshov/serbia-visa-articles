@@ -454,3 +454,14 @@ body { font-size:16px; line-height:1.65; }
 }
 .filter-caption { margin:14px 0 0; max-width:75ch; color:var(--muted); font-size:.81rem; }
 .filter-caption + .filters { margin-top:7px; }
+
+/* Disclaimer: visible on all pages without adding a large block above the guide. */
+.site-notice { background:var(--surface-2); color:var(--muted); border-bottom:1px solid var(--border); font-size:.82rem; line-height:1.55; }
+.site-notice .wrap { padding-top:9px; padding-bottom:9px; }
+.site-notice strong { color:var(--text); }
+.site-notice a { color:var(--accent); font-weight:650; }
+.site-footer h2 { margin:0 0 12px; color:var(--text); font-size:1.05rem; line-height:1.35; }
+.site-footer p { max-width:85ch; margin:0 0 12px; }
+#disclaimer { scroll-margin-top:16px; }
+@media(max-width:760px){ .site-notice { font-size:.76rem; } .site-notice .wrap { padding-top:7px; padding-bottom:7px; } }
+@media print { .site-notice { display:none; } .site-footer#disclaimer { display:block!important; margin-top:20px; padding:12px 0 0; font-size:9pt; } }
