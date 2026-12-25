@@ -254,7 +254,7 @@ function layout({ title, description, base, canonical, ogType, content, assetV, 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="${base || "./"}">${esc(SITE_TITLE)}</a>
-    <nav class="site-nav" aria-label="Разделы справочника"><a class="provider-link" href="${base}providers.html">Услуги для оформления виз</a></nav>
+    <nav class="site-nav" aria-label="Разделы справочника"><a class="provider-link" href="${base}providers.html">Помогаторы</a></nav>
   </div>
 </header>
 <aside class="site-notice" aria-label="Статус информации"><div class="wrap"><strong>Неофициальный справочник.</strong> Проверяйте первоисточники. <a href="#disclaimer">Об ограничении ответственности</a></div></aside>
@@ -348,7 +348,7 @@ ${cards}
 
 async function providerPage(assetV) {
   const content = await readFile(path.join(ASSETS, "providers.html"), "utf8");
-  return layout({title: "Услуги для оформления виз", description: "Бесплатная заявка переводчика, юриста или визового консультанта в будущий каталог специалистов.", base: "", canonical: `${SITE_URL}/providers.html`, ogType: "website", content, assetV, bodyClass: "page-provider"});
+  return layout({title: "Помогаторы", description: "Бесплатная заявка переводчика, юриста или визового консультанта в будущий каталог специалистов.", base: "", canonical: `${SITE_URL}/providers.html`, ogType: "website", content, assetV, bodyClass: "page-provider"});
 }
 
 function notFoundPage(assetV) {
