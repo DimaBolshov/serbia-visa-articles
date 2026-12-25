@@ -1,0 +1,119 @@
+name: Deploy site to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: 60aae10ece4b44c5a0d083413f923e1c
+  CF_PROJECT: visa-rus-serbia
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Install Cloudflare CLI
+        run: npm install --prefix "$RUNNER_TEMP/cf-wrangler" --no-save --package-lock=false wrangler@4
+      - name: Check or create the Pages project
+        id: project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request, urllib.error
+          token = os.environ.get("CLOUDFLARE_API_TOKEN")
+          if not token:
+              raise SystemExit("Repository secret CLOUDFLARE_API_TOKEN is missing")
+          name = os.environ["CF_PROJECT"]
+          base = "https://api.cloudflare.com/client/v4/accounts/" + os.environ["CLOUDFLARE_ACCOUNT_ID"] + "/pages/projects"
+          def request(url, method="GET", payload=None):
+              req = urllib.request.Request(url, data=json.dumps(payload).encode() if payload else None,
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=45) as response:
+                      return response.status, json.load(response)
+              except urllib.error.HTTPError as exc:
+                  return exc.code, json.load(exc)
+          status, body = request(base + "/" + name)
+          if status == 404 or any(e.get("code") == 8000007 for e in body.get("errors", [])):
+              status, body = request(base, "POST", {"name": name, "production_branch": "main"})
+          if not body.get("success"):
+              codes = [e.get("code") for e in body.get("errors", [])]
+              raise SystemExit(f"Cloudflare Pages API rejected the operation: HTTP {status}; error codes {codes}. Check token scope and account.")
+          project = body["result"]
+          if project.get("name") != name or project.get("production_branch") != "main":
+              raise SystemExit("Unexpected Pages project or production branch; refusing to overwrite it.")
+          if project.get("source"):
+              raise SystemExit("This Pages project has a Git integration; refusing to change its deployment method.")
+          live = project.get("canonical_deployment") or {}
+          metadata = (live.get("deployment_trigger") or {}).get("metadata") or {}
+          old_commit = metadata.get("commit_hash")
+          if live and (not isinstance(old_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", old_commit) or
+                       subprocess.run(["git", "cat-file", "-e", old_commit + "^{commit}"], capture_output=True).returncode):
+              raise SystemExit("Existing deployment is not identifiable as this repository; refusing to overwrite it.")
+          host = project.get("subdomain", "")
+          if not isinstance(host, str) or not re.fullmatch(r"[a-z0-9-]+\.pages\.dev", host):
+              raise SystemExit("Unexpected Pages hostname")
+          print("Cloudflare Pages project:", name, "production:", host)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("url=https://" + host + "\n")
+          PY
+      - name: Build and validate site
+        env:
+          SITE_URL: ${{ steps.project.outputs.url }}
+        run: |
+          bun run build
+          bun scripts/check-reader.mjs
+      - name: Publish static site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          "$RUNNER_TEMP/cf-wrangler/node_modules/.bin/wrangler" pages deploy dist --project-name "$CF_PROJECT" --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify public site
+        env:
+          SITE_URL: ${{ steps.project.outputs.url }}
+        run: |
+          python3 - <<'PY'
+          import os, re, time, pathlib, urllib.request
+          root = os.environ["SITE_URL"]
+          def fetch(url):
+              last = None
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(url, timeout=15) as r:
+                          return r.read().decode("utf-8")
+                  except Exception as exc:
+                      last = exc
+                      time.sleep(5)
+              raise RuntimeError(str(last))
+          index = fetch(root + "/")
+          assert "visa-tourism" in index and "visa-business" in index, "Missing category links"
+          assert root + "/" in index, "Incorrect canonical URL"
+          css = re.search(r'href="([^"]+\.css(?:\?[^"]*)?)"', index)
+          assert css, "Missing stylesheet"
+          from urllib.parse import urljoin
+          assert len(fetch(urljoin(root + "/", css.group(1)))) > 1000, "Stylesheet not served"
+          italy = next(pathlib.Path("dist/articles").glob("italy-*.html"))
+          article = fetch(root + "/articles/" + italy.name)
+          assert 'id="visa-business"' in article and 'id="visa-national"' in article
+          assert root + "/articles/" in fetch(root + "/sitemap.xml")
+          print("Verified home page, CSS, Italy visa categories, and sitemap at", root)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("Published and verified: " + root + "\n")
+          PY
