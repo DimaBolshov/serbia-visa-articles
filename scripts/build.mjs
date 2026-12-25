@@ -254,6 +254,7 @@ function layout({ title, description, base, canonical, ogType, content, assetV, 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="${base || "./"}">${esc(SITE_TITLE)}</a>
+    <nav class="site-nav" aria-label="Разделы справочника"><a class="provider-link" href="${base}providers.html">Для специалистов</a></nav>
   </div>
 </header>
 <aside class="site-notice" aria-label="Статус информации"><div class="wrap"><strong>Неофициальный справочник.</strong> Проверяйте первоисточники. <a href="#disclaimer">Об ограничении ответственности</a></div></aside>
@@ -345,6 +346,11 @@ ${cards}
   });
 }
 
+async function providerPage(assetV) {
+  const content = await readFile(path.join(ASSETS, "providers.html"), "utf8");
+  return layout({title: "Для специалистов", description: "Бесплатная заявка переводчика, юриста или визового консультанта в будущий каталог специалистов.", base: "", canonical: `${SITE_URL}/providers.html`, ogType: "website", content, assetV, bodyClass: "page-provider"});
+}
+
 function notFoundPage(assetV) {
   const base = `${BASE_PATH}/`;
   const content = `<main id="main" class="wrap">
@@ -381,10 +387,12 @@ articles.sort((a, b) => a.country.localeCompare(b.country, "ru"));
 for (const a of articles) await writeFile(path.join(OUT, "articles", `${a.slug}.html`), articlePage(a, assetV));
 await writeFile(path.join(OUT, "index.html"), indexPage(articles, assetV));
 await writeFile(path.join(OUT, "404.html"), notFoundPage(assetV));
+await writeFile(path.join(OUT, "providers.html"), await providerPage(assetV));
 await writeFile(path.join(OUT, ".nojekyll"), "");
 await writeFile(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: new Date(Math.max(...articles.map((a) => +a.latestUpdated))) },
+  { loc: `${SITE_URL}/providers.html`, lastmod: new Date("2026-12-25T00:00:00Z") },
   ...articles.map((a) => ({ loc: `${SITE_URL}/articles/${a.slug}.html`, lastmod: a.latestUpdated })),
 ];
 await writeFile(

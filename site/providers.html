@@ -1,0 +1,62 @@
+<main id="main" class="wrap provider-page">
+  <nav class="crumbs" aria-label="Навигация"><a href="./">← Все страны и направления</a></nav>
+  <section class="provider-intro">
+    <p class="provider-kicker">БУДУЩИЙ КАТАЛОГ УСЛУГ</p>
+    <h1>Для специалистов</h1>
+    <p>Вы переводчик, юрист или визовый консультант? Оставьте заявку на рассмотрение для будущего справочного каталога специалистов для россиян, живущих в Сербии. Размещение бесплатное, но не гарантируется.</p>
+    <p>Сейчас каталог ещё формируется: контактов в открытом доступе пока нет. Редактор проверяет заявки вручную, с учётом профессиональных правил. В дальнейшем планируется личный кабинет, где специалисты смогут самостоятельно обновлять сведения и добавлять услуги.</p>
+    <p>Для адвокатов действуют ограничения на рекламу: перед размещением отдельно проверим допустимый формат нейтральной справочной карточки. Пока можно пользоваться <a href="https://aks.org.rs/o-nama/imenik-advokata/" target="_blank" rel="noopener noreferrer">официальным реестром адвокатов Сербии</a>.</p>
+    <p><strong>Актуальность:</strong> раз в месяц нужно подтверждать данные. Неактуализированные карточки удаляются из каталога.</p>
+  </section>
+  <section class="provider-card" aria-labelledby="provider-form-title">
+    <h2 id="provider-form-title">Заявка на размещение</h2>
+    <noscript><p>Для безопасной отправки формы необходимо включить JavaScript.</p></noscript>
+    <form id="provider-form" method="post" action="/api/provider" aria-describedby="provider-privacy">
+      <fieldset>
+        <legend>О специалисте</legend>
+        <label for="provider-activity">Вид деятельности *</label>
+        <select id="provider-activity" name="activity" required>
+          <option value="">Выберите специализацию</option>
+          <option value="translator">Переводчик</option>
+          <option value="lawyer">Юрист</option>
+          <option value="visa_consultant">Визовый консультант</option>
+          <option value="other">Другое (уточните в описании)</option>
+        </select>
+        <label for="provider-name">Имя или бренд для каталога *</label>
+        <input id="provider-name" name="name" required minlength="2" maxlength="120" autocomplete="organization">
+        <div class="provider-grid">
+          <div><label for="provider-city">Город *</label><input id="provider-city" name="city" required minlength="2" maxlength="80" autocomplete="address-level2"></div>
+          <div><label for="provider-country">Страна *</label><input id="provider-country" name="country" required minlength="2" maxlength="80" autocomplete="country-name"></div>
+        </div>
+        <label for="provider-languages">Языки работы *</label>
+        <input id="provider-languages" name="languages" required minlength="2" maxlength="160" placeholder="Например, русский, сербский, английский">
+        <label for="provider-description">Сфера деятельности и опыт (10–1200 символов) *</label>
+        <textarea id="provider-description" name="description" rows="5" required minlength="10" maxlength="1200" placeholder="Кратко укажите специализацию и квалификацию без рекламных обещаний. Не добавляйте контакты клиентов, документы и личные данные."></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>Профессиональные контакты для каталога</legend>
+        <p class="provider-help">Заполните хотя бы одно поле. Эти контакты могут быть опубликованы только после ручной проверки и с вашим согласием.</p>
+        <label for="provider-public-email">Рабочая электронная почта</label>
+        <input id="provider-public-email" name="publicEmail" type="email" maxlength="254" autocomplete="off">
+        <label for="provider-public-phone">Рабочий телефон</label>
+        <input id="provider-public-phone" name="publicPhone" type="tel" maxlength="32" autocomplete="off" placeholder="+381 …">
+        <label for="provider-public-url">Сайт или публичная страница в мессенджере</label>
+        <input id="provider-public-url" name="publicUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://…" aria-describedby="provider-url-hint">
+        <p class="provider-help" id="provider-url-hint">Публичная HTTPS-ссылка без параметров, токенов и личных приглашений.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Связь с редакцией (не публикуется)</legend>
+        <label for="provider-private-email">Закрытый адрес электронной почты *</label>
+        <input id="provider-private-email" name="privateEmail" type="email" required maxlength="254" autocomplete="email" aria-describedby="provider-private-hint">
+        <p id="provider-private-hint" class="provider-help">Только для проверки заявки, уточнений и ежемесячного подтверждения. Никогда не публикуется автоматически; если введёте тот же адрес в публичное поле выше, он может быть опубликован именно как рабочий контакт.</p>
+      </fieldset>
+      <div class="provider-trap" aria-hidden="true"><label>Оставьте пустым<input name="website" tabindex="-1" maxlength="200" autocomplete="off"></label></div>
+      <p id="provider-privacy" class="provider-help">Заявка попадёт в закрытую базу редактора. При подключении уведомлений данные могут быть пересланы владельцу справочника на его закрытую электронную почту. Заявки и закрытый контакт не публикуются автоматически.</p>
+      <label class="provider-consent"><input type="checkbox" name="processingConsent" required> Согласен на хранение и ручную обработку заявки редакцией, в том числе на закрытое уведомление владельца по электронной почте, связь по указанному закрытому адресу и ежемесячное подтверждение актуальности.</label>
+      <label class="provider-consent"><input type="checkbox" name="publicationConsent" required> После ручной проверки согласен на публикацию карточки специалиста и только указанных выше публичных профессиональных контактов. Закрытый контакт не предназначен для публикации.</label>
+      <p class="provider-help">Поля со звёздочкой обязательны. Паспортные данные, документы и данные третьих лиц не нужны. Для исправления или отзыва заявки можно написать редактору через кнопку «Сообщить об ошибке», не указывая личные данные; редакция свяжется по закрытому контакту после проверки.</p>
+      <button class="provider-submit" type="submit" disabled>Отправить заявку</button>
+    </form>
+    <p id="provider-status" role="status" aria-live="polite" tabindex="-1"></p>
+  </section>
+</main>

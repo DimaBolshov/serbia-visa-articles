@@ -238,7 +238,7 @@
   if (typeof fetch !== "function" || document.documentElement.dataset.pageviewSent) return;
   document.documentElement.dataset.pageviewSent = "true";
   const path = location.pathname;
-  if (path !== "/" && path !== "/index.html" && !/^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.html|\/)?$/.test(path)) return;
+  if (path !== "/" && path !== "/index.html" && !["/providers","/providers/","/providers.html"].includes(path) && !/^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.html|\/)?$/.test(path)) return;
   // Wait until a real page has loaded, not a hidden prerender.
   const send = () => {
     fetch("/api/pageview", {method:"POST", headers:{"Content-Type":"application/json"},
@@ -248,4 +248,38 @@
   if (document.prerendering) document.addEventListener("prerenderingchange",send,{once:true});
   else if (document.readyState === "complete") send();
   else window.addEventListener("load",send,{once:true});
+})();
+
+// Specialist directory: submission is write-only and privately reviewed.
+(() => {
+  const form=document.getElementById("provider-form");
+  if(!form||typeof fetch!=="function")return;
+  const button=form.querySelector(".provider-submit"), status=document.getElementById("provider-status");
+  let sending=false;
+  button.disabled=false;
+  const say=text=>{status.textContent=text;status.focus();};
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(sending)return;
+    const fields=new FormData(form);
+    const str=k=>String(fields.get(k)||"").trim();
+    const data={activity:str("activity"),name:str("name"),city:str("city"),country:str("country"),languages:str("languages"),
+      description:str("description"),publicEmail:str("publicEmail"),publicPhone:str("publicPhone"),publicUrl:str("publicUrl"),
+      privateEmail:str("privateEmail"),processingConsent:fields.has("processingConsent"),publicationConsent:fields.has("publicationConsent"),
+      website:str("website")};
+    if(!data.publicEmail&&!data.publicPhone&&!data.publicUrl){say("Укажите хотя бы один публичный профессиональный контакт.");form.elements.publicEmail.focus();return;}
+    if(data.publicPhone&&!/^\+[1-9][0-9 ()-]*$/.test(data.publicPhone)){say("Укажите телефон в международном формате, начиная с +.");form.elements.publicPhone.focus();return;}
+    if(data.publicUrl&&!data.publicUrl.startsWith("https://")){say("Укажите публичную ссылку, начинающуюся с https://.");form.elements.publicUrl.focus();return;}
+    sending=true;button.disabled=true;form.setAttribute("aria-busy","true");status.textContent="Отправляем заявку…";
+    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),15000);
+    try{
+      const res=await fetch("/api/provider",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer",body:JSON.stringify(data),signal:ctl.signal});
+      if(res.status===202&&(await res.json()).ok===true){
+        form.reset();form.hidden=true;say("Спасибо! Заявка принята на ручную проверку. Она не опубликована.");
+      }else if(res.status===429)say("Лимит заявок на сегодня исчерпан. Попробуйте завтра.");
+      else if(res.status===400||res.status===413)say("Проверьте обязательные поля, формат контактов, длину текста и согласия. HTML и технические ссылки не принимаются.");
+      else say("Не удалось отправить заявку. Введённые данные остались в форме; попробуйте позже.");
+    }catch{say("Не удалось отправить заявку. Введённые данные остались в форме; попробуйте позже.");}
+    finally{clearTimeout(timer);sending=false;button.disabled=false;form.removeAttribute("aria-busy");}
+  });
 })();

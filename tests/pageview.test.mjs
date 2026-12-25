@@ -19,6 +19,8 @@ function req(body={path:"/articles/italy-tourist-visa-russians-serbia.html"},{me
 test("normalize known pathname shape without identifiers or arbitrary URLs",()=>{
   assert.equal(normalizePath("/"),"/");
   assert.equal(normalizePath("/index.html"),"/");
+  assert.equal(normalizePath("/providers.html"),"/providers");
+  assert.equal(normalizePath("/providers/"),"/providers");
   assert.equal(normalizePath("/articles/italy-tourist-visa-russians-serbia.html"),"/articles/italy-tourist-visa-russians-serbia");
   for (const p of ["https://example.org","//evil.example","/articles/a?secret=1","/articles/a#x","/articles/../x","/api/feedback","/articles/%F0","/articles/a b","/articles/a/b",null]) assert.equal(normalizePath(p),null);
 });
