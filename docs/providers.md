@@ -63,9 +63,7 @@ SELECT * FROM provider_applications WHERE id='UUID_ИЗ_СПИСКА';
 Новая запись имеет `notification_state='pending'`, `notification_attempted_at=NULL`.
 Форма сообщает о возможности закрытого email-уведомления владельца.
 Опрашивать очередь может только закрытая интеграция через POST
-`/api/provider-notifications`, с отдельным bearer-секретом
-`PROVIDER_NOTIFY_SECRET` (64 случайных шестнадцатеричных символа) в
-production Pages. Без правильного секрета, с Origin или на preview
+`/api/provider-notifications`, с отдельным высокоэнтропийным bearer-токеном (64 случайных шестнадцатеричных символа), созданным в приватном Google Apps Script; в production Pages хранится только SHA-256 digest токена в `PROVIDER_NOTIFY_HASH`. Без правильного секрета, с Origin или на preview
 endpoint закрыт. Доступны только получение до 10 новых pending-заявок
 и подтверждение отправки по UUID. Нет произвольного SQL или чтения иных
 таблиц. Уведомление содержит карточку и отдельный частный контакт для
@@ -74,11 +72,7 @@ endpoint закрыт. Доступны только получение до 10 
 
 Код приватного Google Apps Script: [provider-mail-apps-script.gs](provider-mail-apps-script.gs).
 Создайте отдельный проект под аккаунтом владельца, вставьте код, сохраните
-в Script Properties значения `VISA_NOTIFY_SECRET` (тот же секрет) и
-`VISA_NOTIFY_TO` (закрытый адрес владельца). Не вставляйте эти значения
-в Git, логи, клиентские файлы или публичный проект. Запустите
-`installVisaNotifications` и разрешите отправку MailApp, внешние запросы
-и управление триггерами. Скрипт проверяет очередь примерно каждые 10 минут,
+в Script Properties значение `VISA_NOTIFY_TO` (закрытый адрес владельца). Запустите `prepareVisaNotifications`, она создаст токен в Script Properties и выведет только его SHA-256 digest. Подключите digest как `PROVIDER_NOTIFY_HASH` в Cloudflare production; сам токен не выводите и не вставляйте в Git, логи, клиентские файлы или публичный проект. Разрешите только отправку MailApp, внешние запросы и управление триггерами. После развёртывания запустите `installVisaNotifications`. Скрипт проверяет очередь примерно каждые 10 минут,
 не обращается к Gmail inbox и не требует пароля от аккаунта. Письмо
 формируется только в plain text, с фиксированным адресатом и темой.
 После подтверждённой отправки очередь помечается `sent`; до подключения
