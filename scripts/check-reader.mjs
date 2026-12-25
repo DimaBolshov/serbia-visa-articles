@@ -18,6 +18,8 @@ const categoryKeys=['tourism','business','national','nomad'];
 for(const file of files){
  const html=await readFile(path.join(out,'articles',file),'utf8');
  checkPublicPage(html,file);
+ assert.ok(html.includes('Практика чата:') && html.includes('Практика заявителей — 1–25 декабря 2026'),`Missing December review in ${file}`);
+ assert.ok(html.includes('fresh-chat'),`December review is not highlighted in ${file}`);
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,ids.length,`duplicate IDs in ${file}`);
  for(const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(decodeURIComponent(m[1])),`broken anchor ${m[1]} in ${file}`);
@@ -33,5 +35,6 @@ for(const file of files){
  assert.ok(html.includes('href="schengen-common-rules-russians-serbia.html"'),`shared article link broken in ${file}`);
  assert.ok(!html.includes('href="schengen-common-rules-russians-serbia.md"'));
 }
+assert.ok(files.includes('montenegro-tourist-visa-russians-serbia.html') && files.includes('australia-transit-visa-russians-serbia.html'),'New country guides absent');
 assert.ok(categoryPages>=18,'Expected expanded Schengen guides');
 console.log(`PASS: ${files.length} generated pages, ${categoryPages} structured guides, ${directLinks} directory deep links, no duplicate IDs or broken local anchors.`);
