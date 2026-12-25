@@ -1,0 +1,43 @@
+name: Read aggregate provider applications
+on:
+  push:
+    branches: [setup/private-feedback-d1]
+permissions:
+  contents: read
+jobs:
+  stats:
+    if: github.ref == 'refs/heads/setup/private-feedback-d1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Read and encrypt aggregate application counts only
+        run: |
+          set -eu
+          umask 077
+          trap 'rm -f /tmp/provider-public.pem' EXIT
+          cat > /tmp/provider-public.pem <<'PEM'
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr0q2Pvu7hKSrdtQCRbir
+          ZcfdIhXXBVLN14MCyzJwoFVV8KHUhE0/RC4k1gaZjKJUx+KI/8BdhgwxumaXaVbE
+          djd3cGk/U6+fsKESq6rhHxJ6i+9aJlsFSlJgbodaTKg2lT5/1EhTPiHh351FKMPQ
+          zWZXJaWJ15UeLE/QylFbVZbi1APftY166JWKRYsXL81FDylajkKdXh4f+DknBjYg
+          tY23HdNwxhHnOHiDlJQFSl6nfjcNCoY7t+qVbbiufLC438Th0X2NmQizWu98nXry
+          9rfDhNclPiLAKoKy1AXlHemWmUawD1uSBTsjBj5YbISkSIOzLFbY9X7c8dv1e04i
+          JQIDAQAB
+          -----END PUBLIC KEY-----
+          PEM
+          python3 - <<'PY'
+          import os,json,urllib.request,datetime,subprocess,base64
+          url="https://api.cloudflare.com/client/v4/accounts/60aae10ece4b44c5a0d083413f923e1c/d1/database/9e06ff9e-51fc-4952-94cc-bd2366f894d4/query"
+          sql="SELECT count(*) AS total, coalesce(sum(CASE WHEN notification_state='sent' THEN 1 ELSE 0 END),0) AS notified FROM provider_applications"
+          req=urllib.request.Request(url,data=json.dumps({"sql":sql}).encode(),headers={"Authorization":"Bearer "+os.environ["CLOUDFLARE_API_TOKEN"],"Content-Type":"application/json"},method="POST")
+          with urllib.request.urlopen(req,timeout=30) as r: body=json.load(r)
+          assert body["success"] and body["result"][0]["success"]
+          row=body["result"][0]["results"][0]
+          row["as_of"]=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+          raw=json.dumps(row,separators=(",",":")).encode()
+          cipher=subprocess.run(["openssl","pkeyutl","-encrypt","-pubin","-inkey","/tmp/provider-public.pem","-pkeyopt","rsa_padding_mode:oaep","-pkeyopt","rsa_oaep_md:sha256"],input=raw,capture_output=True,check=True).stdout
+          print("ENCRYPTED_STATS="+base64.b64encode(cipher).decode())
+          PY
