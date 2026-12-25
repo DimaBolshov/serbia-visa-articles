@@ -465,3 +465,9 @@ body { font-size:16px; line-height:1.65; }
 #disclaimer { scroll-margin-top:16px; }
 @media(max-width:760px){ .site-notice { font-size:.76rem; } .site-notice .wrap { padding-top:7px; padding-bottom:7px; } }
 @media print { .site-notice { display:none; } .site-footer#disclaimer { display:block!important; margin-top:20px; padding:12px 0 0; font-size:9pt; } }
+
+/* Dated chat reports are distinct from official facts. */
+.read-block.fresh-chat { border-color:var(--accent); background:var(--surface); }
+.read-block.fresh-chat > summary { background:var(--accent-soft); color:var(--text); }
+.read-block.fresh-chat .block-content { font-size:.93rem; }
+.read-block.fresh-chat .block-content ul { margin-bottom:.6em; }
