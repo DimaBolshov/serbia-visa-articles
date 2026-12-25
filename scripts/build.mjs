@@ -21,6 +21,7 @@ const SITE_DESC =
 // Префикс slug → название страны для карточки на главной.
 const COUNTRIES = {
   albania: "Албания",
+  australia: "Австралия",
   austria: "Австрия",
   belgium: "Бельгия",
   bulgaria: "Болгария",
@@ -32,6 +33,7 @@ const COUNTRIES = {
   greece: "Греция",
   hungary: "Венгрия",
   italy: "Италия",
+  montenegro: "Черногория",
   japan: "Япония",
   netherlands: "Нидерланды",
   "north-macedonia": "Северная Македония",
@@ -140,6 +142,9 @@ async function buildArticle(file) {
   const updated = asOfDate(md) ?? gitDate(file, (await stat(full)).mtime);
   const additions = [...md.matchAll(/Дополнение от (\d{2})\.(\d{2})\.(\d{4})/g)].map(m=>new Date(Date.UTC(+m[3],+m[2]-1,+m[1])));
   const categoryUpdated=additions.length?new Date(Math.max(...additions.map(Number))):updated;
+  const chatMatch=md.match(/\*\*Практика чата проверена:\*\*\s*(\d{2})\.(\d{2})\.(\d{4})/);
+  const chatUpdated=chatMatch?new Date(Date.UTC(+chatMatch[3],+chatMatch[2]-1,+chatMatch[1])):null;
+  const latestUpdated=new Date(Math.max(+updated,+categoryUpdated,chatUpdated?+chatUpdated:0));
 
   const m = new Marked({ gfm: true, renderer });
   const tokens = m.lexer(md);
@@ -156,7 +161,7 @@ async function buildArticle(file) {
   const noteTok = categorized ? null : take((t) => t.type === "paragraph" && t.tokens.length === 1 && t.tokens[0].type === "em");
 
   const title = titleTok ? clean(plain(titleTok.tokens)) : slug;
-  const prefix = slug.replace(/-(tourist-visa|visa-d)-russians-serbia$/, "");
+  const prefix = slug.replace(/-(tourist-visa|visa-d|transit-visa)-russians-serbia$/, "");
   const country = COUNTRIES[prefix] ?? title;
   if (!COUNTRIES[prefix]) console.warn(`! нет названия страны для «${prefix}», использую заголовок`);
   if (!categorized && !leadTok) console.warn(`! ${file}: нет вводного абзаца`);
@@ -189,6 +194,8 @@ async function buildArticle(file) {
     prefix,
     updated,
     categoryUpdated,
+    chatUpdated,
+    latestUpdated,
     categorized: !!reader,
     kinds: reader?.kinds ?? [],
     toc,
@@ -266,9 +273,10 @@ function articlePage(a, assetV) {
   const side = a.categorized ? "" : `<aside class="toc-side" aria-label="Содержание"><p class="toc-title">На этой странице</p>${tocList(a.toc, true)}</aside>`;
   const inline = a.categorized ? "" : `<details class="toc-inline"><summary>Содержание</summary>${tocList(a.toc, true)}</details>`;
   const pageTitle = a.categorized ? a.country : a.title;
-  const dates = a.categorized
+  const officialDates = a.categorized
     ? `Туристический материал: ${ruDate(a.updated)} · Новые категории: ${ruDate(a.categoryUpdated)}`
-    : `Актуально на ${ruDate(a.updated)}`;
+    : `Основной материал: ${ruDate(a.updated)}`;
+  const dates = officialDates + (a.chatUpdated?` · Практика чата: ${ruDate(a.chatUpdated)}`:'');
   const content = `<main id="main" class="wrap article-layout ${a.categorized?'category-layout':''}">
 <article class="article ${a.categorized?'category-article':''}">
   <nav class="crumbs" aria-label="Навигация"><a href="../">← Все страны и направления</a></nav>
@@ -300,7 +308,7 @@ function indexPage(articles, assetV) {
     return `<li class="card ${a.categorized?'expanded-card':''}" data-search="${esc(a.search)}" data-kinds="${a.kinds.join(" ")}" data-nomad="${hasNomad(a.prefix)}">
       <a class="card-main" href="${url}"><span class="card-kicker">${a.categorized?'ШЕНГЕН · 4 КАТЕГОРИИ':'ВИЗОВЫЙ ГАЙД'}</span><span class="country">${esc(a.country)}</span><span class="title">${a.categorized?'Туризм · Бизнес · D / ВНЖ · Удалённая работа':esc(a.title)}</span></a>
       ${chips?`<div class="card-categories">${chips}</div>`:""}
-      <span class="date">${a.categorized?`Обновлено ${ruDate(a.categoryUpdated)}`:`Актуально на ${ruDate(a.updated)}`}</span></li>`;
+      <span class="date">${a.chatUpdated?`Чат проверен ${ruDate(a.chatUpdated)}`:a.categorized?`Обновлено ${ruDate(a.categoryUpdated)}`:`Актуально на ${ruDate(a.updated)}`}</span></li>`;
   }).join("\n");
   const content = `<main id="main" class="wrap">
   <section class="hero">
@@ -372,8 +380,8 @@ await writeFile(path.join(OUT, "404.html"), notFoundPage(assetV));
 await writeFile(path.join(OUT, ".nojekyll"), "");
 await writeFile(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 const urls = [
-  { loc: `${SITE_URL}/`, lastmod: new Date(Math.max(...articles.map((a) => +a.updated))) },
-  ...articles.map((a) => ({ loc: `${SITE_URL}/articles/${a.slug}.html`, lastmod: a.updated })),
+  { loc: `${SITE_URL}/`, lastmod: new Date(Math.max(...articles.map((a) => +a.latestUpdated))) },
+  ...articles.map((a) => ({ loc: `${SITE_URL}/articles/${a.slug}.html`, lastmod: a.latestUpdated })),
 ];
 await writeFile(
   path.join(OUT, "sitemap.xml"),
