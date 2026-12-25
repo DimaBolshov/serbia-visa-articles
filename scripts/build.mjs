@@ -1,5 +1,6 @@
 // Собирает статичный сайт из articles/*.md в dist/ (запуск: bun run build).
 import { Marked } from "marked";
+import { readerContent, legacyReader, categories, hasNomad } from "./reader.mjs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
@@ -16,7 +17,7 @@ const BASE_PATH = new URL(SITE_URL).pathname.replace(/\/$/, "");
 const REPO_URL = "https://github.com/DimaBolshov/serbia-visa-articles";
 const SITE_TITLE = "Визы для россиян, живущих в Сербии";
 const SITE_DESC =
-  "Статьи о визах для граждан России, проживающих в Сербии: куда и как подаваться, документы, деньги на счёте, сроки и стоимость.";
+  "Статьи о туристических, деловых, национальных визах и удалённой работе для граждан России, проживающих в Сербии: документы, сроки, сборы и официальные источники.";
 
 // Префикс slug → название страны для карточки на главной.
 const COUNTRIES = {
@@ -43,6 +44,7 @@ const COUNTRIES = {
   spain: "Испания",
   sweden: "Швеция",
   switzerland: "Швейцария",
+  "schengen-common-rules-russians-serbia": "Шенген · общие правила",
   "united-kingdom": "Великобритания",
   usa: "США",
 };
@@ -82,6 +84,8 @@ const renderer = {
   link({ href, title, tokens }) {
     const text = this.parser.parseInline(tokens);
     const external = /^https?:\/\//i.test(href);
+    if (!external && /^[-\w]+\.md(?:#.*)?$/.test(href)) href = href.replace(/\.md(?=#|$)/, ".html");
+    if (href === "../README.md") href = "../";
     const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
     return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}${attrs}>${text}</a>`;
   },
@@ -135,6 +139,8 @@ async function buildArticle(file) {
   const full = path.join(SRC, file);
   const md = (await readFile(full, "utf8")).replace(/^﻿/, "").replace(/\r\n/g, "\n");
   const updated = asOfDate(md) ?? gitDate(file, (await stat(full)).mtime);
+  const additions = [...md.matchAll(/Дополнение от (\d{2})\.(\d{2})\.(\d{4})/g)].map(m=>new Date(Date.UTC(+m[3],+m[2]-1,+m[1])));
+  const categoryUpdated=additions.length?new Date(Math.max(...additions.map(Number))):updated;
 
   const m = new Marked({ gfm: true, renderer });
   const tokens = m.lexer(md);
@@ -146,44 +152,52 @@ async function buildArticle(file) {
     return k >= 0 && pred(body[k]) ? body.splice(k, 1)[0] : null;
   };
   const titleTok = take((t) => t.type === "heading" && t.depth === 1);
-  const leadTok = take((t) => t.type === "paragraph");
-  const noteTok = take((t) => t.type === "paragraph" && t.tokens.length === 1 && t.tokens[0].type === "em");
+  const categorized = /<a id="visa-tourism"/.test(md);
+  const leadTok = categorized ? null : take((t) => t.type === "paragraph");
+  const noteTok = categorized ? null : take((t) => t.type === "paragraph" && t.tokens.length === 1 && t.tokens[0].type === "em");
 
   const title = titleTok ? clean(plain(titleTok.tokens)) : slug;
   const prefix = slug.replace(/-(tourist-visa|visa-d)-russians-serbia$/, "");
   const country = COUNTRIES[prefix] ?? title;
   if (!COUNTRIES[prefix]) console.warn(`! нет названия страны для «${prefix}», использую заголовок`);
-  if (!leadTok) console.warn(`! ${file}: нет вводного абзаца`);
-  if (!noteTok) console.warn(`! ${file}: нет курсивной заметки об источниках`);
+  if (!categorized && !leadTok) console.warn(`! ${file}: нет вводного абзаца`);
+  if (!categorized && !noteTok) console.warn(`! ${file}: нет курсивной заметки об источниках`);
 
   const seen = new Map();
   const toc = [];
   for (const t of body) {
-    if (t.type !== "heading" || t.depth < 2 || t.depth > 3) continue;
+    if (t.type !== "heading" || t.depth < 2 || t.depth > 4) continue;
     const text = clean(plain(t.tokens));
     const base = slugify(text);
     const n = seen.get(base) ?? 0;
     seen.set(base, n + 1);
     t.id = n ? `${base}-${n + 1}` : base;
+    if (t.depth === 4) continue;
     const item = { id: t.id, text, children: [] };
     if (t.depth === 2 || !toc.length) toc.push(item);
     else toc[toc.length - 1].children.push(item);
   }
 
   const lead = leadTok ? clean(plain(leadTok.tokens, true)) : "";
+  const parse = (ts) => m.parser(ts);
+  const reader = categorized ? readerContent(body, parse, prefix) : null;
   const headings = toc.flatMap((s) => [s.text, ...s.children.map((c) => c.text)]);
   return {
     slug,
     file,
     title,
     country,
+    prefix,
     updated,
+    categoryUpdated,
+    categorized: !!reader,
+    kinds: reader?.kinds ?? [],
     toc,
     description: truncate(lead, 200),
     search: norm([country, title, lead, ...headings].join(" ")),
     leadHtml: leadTok ? m.parser([leadTok]) : "",
     noteHtml: noteTok ? m.parser([noteTok]) : "",
-    bodyHtml: m.parser(body),
+    bodyHtml: reader?.html ?? legacyReader(body, parse),
   };
 }
 
@@ -248,56 +262,55 @@ ${content}
 }
 
 function articlePage(a, assetV) {
-  const side = `<aside class="toc-side" aria-label="Содержание"><p class="toc-title">На этой странице</p>${tocList(a.toc, true)}</aside>`;
-  const inline = `<details class="toc-inline"><summary>Содержание</summary>${tocList(a.toc, true)}</details>`;
-  const content = `<main id="main" class="wrap article-layout">
-<article class="article">
-  <nav class="crumbs" aria-label="Навигация"><a href="../">← Все статьи</a></nav>
-  <h1>${esc(a.title)}</h1>
-  <p class="meta">Актуально на ${ruDate(a.updated)} · <a href="${REPO_URL}/blob/main/articles/${esc(a.file)}" target="_blank" rel="noopener noreferrer">исходник на GitHub</a></p>
-  <div class="lead">${a.leadHtml}</div>
-  ${a.noteHtml ? `<aside class="note">${a.noteHtml}</aside>` : ""}
-  <p class="legend"><span class="src-chat">чат</span> — опыт заявителей из чата: официального подтверждения нет, проверьте перед подачей.</p>
+  const side = a.categorized ? "" : `<aside class="toc-side" aria-label="Содержание"><p class="toc-title">На этой странице</p>${tocList(a.toc, true)}</aside>`;
+  const inline = a.categorized ? "" : `<details class="toc-inline"><summary>Содержание</summary>${tocList(a.toc, true)}</details>`;
+  const pageTitle = a.categorized ? a.country : a.title;
+  const dates = a.categorized
+    ? `Туристический материал: ${ruDate(a.updated)} · Новые категории: ${ruDate(a.categoryUpdated)}`
+    : `Актуально на ${ruDate(a.updated)}`;
+  const content = `<main id="main" class="wrap article-layout ${a.categorized?'category-layout':''}">
+<article class="article ${a.categorized?'category-article':''}">
+  <nav class="crumbs" aria-label="Навигация"><a href="../">← Все страны и направления</a></nav>
+  <header class="article-hero">
+    <div class="hero-kicker"><span class="kicker-label">ВИЗОВЫЙ СПРАВОЧНИК</span><span class="kicker-dot"></span><span>Для граждан РФ с проживанием в Сербии</span></div>
+    <h1>${esc(pageTitle)}</h1>
+    <p class="meta">${dates} <span class="meta-separator">·</span> <a href="${REPO_URL}/blob/main/articles/${esc(a.file)}" target="_blank" rel="noopener noreferrer">Исходники ↗</a></p>
+    ${a.categorized?`<p class="hero-instruction">Выберите категорию визы. Главные цифры, требования и подробные источники — отдельно.</p>`:`<div class="lead">${a.leadHtml}</div>`}
+    ${a.noteHtml ? `<details class="reader-notes"><summary>Методика и источники статьи</summary><aside class="note">${a.noteHtml}</aside></details>` : ""}
+  </header>
+  <p class="legend"><span class="src-chat">чат</span> — опыт заявителей, не официальное правило.</p>
   ${inline}
-  <div class="prose">
+  <div class="article-reader ${a.categorized?'category-reader':''}">
 ${a.bodyHtml}
   </div>
 </article>
 ${side}
 </main>`;
   return layout({
-    title: a.title,
-    description: a.description || SITE_DESC,
-    base: "../",
-    canonical: `${SITE_URL}/articles/${a.slug}.html`,
-    ogType: "article",
-    content,
-    assetV,
-    bodyClass: "page-article",
+    title: a.title, description: a.description || SITE_DESC, base: "../",
+    canonical: `${SITE_URL}/articles/${a.slug}.html`, ogType: "article", content, assetV, bodyClass: "page-article",
   });
 }
 
 function indexPage(articles, assetV) {
-  const cards = articles
-    .map(
-      (a) => `    <li class="card" data-search="${esc(a.search)}">
-      <a href="articles/${esc(a.slug)}.html">
-        <span class="country">${esc(a.country)}</span>
-        <span class="title">${esc(a.title)}</span>
-        <span class="date">Актуально на ${ruDate(a.updated)}</span>
-      </a>
-    </li>`,
-    )
-    .join("\n");
+  const cards = articles.map((a) => {
+    const url = `articles/${esc(a.slug)}.html`;
+    const chips = a.kinds.map(kind=>`<a class="index-chip" href="${url}#visa-${kind}" aria-label="${esc(a.country)}: ${esc(categories[kind].name)}">${esc(categories[kind].name)}${kind==='nomad'&&hasNomad(a.prefix)?' · есть режим':''}</a>`).join("");
+    return `<li class="card ${a.categorized?'expanded-card':''}" data-search="${esc(a.search)}" data-kinds="${a.kinds.join(" ")}" data-nomad="${hasNomad(a.prefix)}">
+      <a class="card-main" href="${url}"><span class="card-kicker">${a.categorized?'ШЕНГЕН · 4 КАТЕГОРИИ':'ВИЗОВЫЙ ГАЙД'}</span><span class="country">${esc(a.country)}</span><span class="title">${a.categorized?'Туризм · Бизнес · D / ВНЖ · Удалённая работа':esc(a.title)}</span></a>
+      ${chips?`<div class="card-categories">${chips}</div>`:""}
+      <span class="date">${a.categorized?`Обновлено ${ruDate(a.categoryUpdated)}`:`Актуально на ${ruDate(a.updated)}`}</span></li>`;
+  }).join("\n");
   const content = `<main id="main" class="wrap">
   <section class="hero">
     <h1>${esc(SITE_TITLE)}</h1>
-    <p class="hero-text">Туристические визы в страны, куда едут из Сербии: куда и как подаваться, какие документы нужны, сколько денег показать, сколько стоит и как долго ждать.</p>
+    <p class="hero-text">Визовые гайды по странам: туристические и деловые C, национальные D и ВНЖ, digital nomad. Выберите направление или сразу нужную категорию.</p>
     <div class="search">
       <label class="sr" for="q">Поиск по статьям</label>
       <input id="q" type="search" placeholder="Страна или тема: Германия, дети, страховка…" autocomplete="off" enterkeyhint="search">
       <span id="count" class="count" aria-live="polite"></span>
     </div>
+    <p class="filter-caption">Фильтры по разделам шенгенских гайдов. Доступность визы для конкретного заявителя проверяйте в статье.</p><div class="filters" aria-label="Фильтр по категориям"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="tourism" aria-pressed="false">Туризм C</button><button data-filter="business" aria-pressed="false">Бизнес C</button><button data-filter="national" aria-pressed="false">D / ВНЖ</button><button data-filter="nomad" aria-pressed="false">Есть nomad-режим</button></div>
   </section>
   <ul class="cards" id="cards">
 ${cards}
