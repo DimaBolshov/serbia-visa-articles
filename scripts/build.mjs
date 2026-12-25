@@ -12,9 +12,8 @@ const SRC = path.join(ROOT, "articles");
 const ASSETS = path.join(ROOT, "site");
 const OUT = path.join(ROOT, "dist");
 
-const SITE_URL = (process.env.SITE_URL || "https://dimabolshov.github.io/serbia-visa-articles").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://visa-rus-serbia.pages.dev").replace(/\/$/, "");
 const BASE_PATH = new URL(SITE_URL).pathname.replace(/\/$/, "");
-const REPO_URL = "https://github.com/DimaBolshov/serbia-visa-articles";
 const SITE_TITLE = "Визы для россиян, живущих в Сербии";
 const SITE_DESC =
   "Статьи о туристических, деловых, национальных визах и удалённой работе для граждан России, проживающих в Сербии: документы, сроки, сборы и официальные источники.";
@@ -246,14 +245,16 @@ function layout({ title, description, base, canonical, ogType, content, assetV, 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="${base || "./"}">${esc(SITE_TITLE)}</a>
-    <a class="gh" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </header>
+<aside class="site-notice" aria-label="Статус информации"><div class="wrap"><strong>Неофициальный справочник.</strong> Проверяйте первоисточники. <a href="#disclaimer">Об ограничении ответственности</a></div></aside>
 ${content}
-<footer class="site-footer">
+<footer class="site-footer" id="disclaimer">
   <div class="wrap">
-    <p>Это обзоры, а не юридическая консультация: правила и сроки меняются. Перед подачей сверяйтесь с официальными страницами из раздела «Источники» в каждой статье.</p>
-    <p><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Исходники статей на GitHub</a></p>
+    <h2>Ограничение ответственности</h2>
+    <p>Материалы сайта представляют собой неофициальную компиляцию сведений из общедоступных источников и отдельно отмеченного опыта заявителей. Информация носит исключительно справочный характер, не является официальной информацией государственных органов, юридической или иммиграционной консультацией и не гарантирует получение визы.</p>
+    <p>Правила, сроки и сборы могут меняться без предварительного уведомления. Автор не гарантирует полноту, точность или актуальность материалов и не несёт ответственности за решения, действия, убытки или иные последствия их использования в пределах, допускаемых применимым законодательством.</p>
+    <p><strong>Перед подачей документов проверяйте информацию по официальным первоисточникам.</strong> Выводы и решения принимайте самостоятельно.</p>
   </div>
 </footer>
 </body>
@@ -274,7 +275,7 @@ function articlePage(a, assetV) {
   <header class="article-hero">
     <div class="hero-kicker"><span class="kicker-label">ВИЗОВЫЙ СПРАВОЧНИК</span><span class="kicker-dot"></span><span>Для граждан РФ с проживанием в Сербии</span></div>
     <h1>${esc(pageTitle)}</h1>
-    <p class="meta">${dates} <span class="meta-separator">·</span> <a href="${REPO_URL}/blob/main/articles/${esc(a.file)}" target="_blank" rel="noopener noreferrer">Исходники ↗</a></p>
+    <p class="meta">${dates}</p>
     ${a.categorized?`<p class="hero-instruction">Выберите категорию визы. Главные цифры, требования и подробные источники — отдельно.</p>`:`<div class="lead">${a.leadHtml}</div>`}
     ${a.noteHtml ? `<details class="reader-notes"><summary>Методика и источники статьи</summary><aside class="note">${a.noteHtml}</aside></details>` : ""}
   </header>
