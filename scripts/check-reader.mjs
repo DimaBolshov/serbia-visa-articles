@@ -18,6 +18,7 @@ const categoryKeys=['tourism','business','national','nomad'];
 for(const file of files){
  const html=await readFile(path.join(out,'articles',file),'utf8');
  checkPublicPage(html,file);
+ assert.ok(html.includes('Последнее обновление:') && html.includes('Исходный') && html.includes('data-month="2026-10"') && html.includes('data-month="2026-11"') && html.includes('data-month="2026-12"'),`Missing update chronology in ${file}`);
  assert.ok(html.includes('Практика чата:') && html.includes('Практика заявителей — 1–25 декабря 2026'),`Missing December review in ${file}`);
  assert.ok(html.includes('fresh-chat'),`December review is not highlighted in ${file}`);
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);

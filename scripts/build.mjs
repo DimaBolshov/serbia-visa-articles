@@ -1,6 +1,7 @@
 // Собирает статичный сайт из articles/*.md в dist/ (запуск: bun run build).
 import { Marked } from "marked";
 import { readerContent, legacyReader, categories, hasNomad } from "./reader.mjs";
+import { renderTimeline } from "./timeline.mjs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
@@ -275,8 +276,8 @@ function articlePage(a, assetV) {
   const inline = a.categorized ? "" : `<details class="toc-inline"><summary>Содержание</summary>${tocList(a.toc, true)}</details>`;
   const pageTitle = a.categorized ? a.country : a.title;
   const officialDates = a.categorized
-    ? `Туристический материал: ${ruDate(a.updated)} · Новые категории: ${ruDate(a.categoryUpdated)}`
-    : `Основной материал: ${ruDate(a.updated)}`;
+    ? `Исходный туристический гайд: ${ruDate(a.updated)} · Дополнения по категориям: ${ruDate(a.categoryUpdated)}`
+    : `Исходный материал: ${ruDate(a.updated)}`;
   const dates = officialDates + (a.chatUpdated?` · Практика чата: ${ruDate(a.chatUpdated)}`:'');
   const content = `<main id="main" class="wrap article-layout ${a.categorized?'category-layout':''}">
 <article class="article ${a.categorized?'category-article':''}">
@@ -284,10 +285,12 @@ function articlePage(a, assetV) {
   <header class="article-hero">
     <div class="hero-kicker"><span class="kicker-label">ВИЗОВЫЙ СПРАВОЧНИК</span><span class="kicker-dot"></span><span>Для граждан РФ с проживанием в Сербии</span></div>
     <h1>${esc(pageTitle)}</h1>
-    <p class="meta">${dates}</p>
+    <p class="meta updated-meta"><span class="updated-label">Последнее обновление:</span> <time datetime="${a.latestUpdated.toISOString().slice(0,10)}">${ruDate(a.latestUpdated)}</time></p>
+    <p class="meta history-dates">${dates}</p>
     ${a.categorized?`<p class="hero-instruction">Выберите категорию визы. Главные цифры, требования и подробные источники — отдельно.</p>`:`<div class="lead">${a.leadHtml}</div>`}
     ${a.noteHtml ? `<details class="reader-notes"><summary>Методика и источники статьи</summary><aside class="note">${a.noteHtml}</aside></details>` : ""}
   </header>
+  ${renderTimeline(a)}
   <p class="legend"><span class="src-chat">чат</span> — опыт заявителей, не официальное правило.</p>
   ${inline}
   <div class="article-reader ${a.categorized?'category-reader':''}">
@@ -309,7 +312,7 @@ function indexPage(articles, assetV) {
     return `<li class="card ${a.categorized?'expanded-card':''}" data-search="${esc(a.search)}" data-kinds="${a.kinds.join(" ")}" data-nomad="${hasNomad(a.prefix)}">
       <a class="card-main" href="${url}"><span class="card-kicker">${a.categorized?'ШЕНГЕН · 4 КАТЕГОРИИ':'ВИЗОВЫЙ ГАЙД'}</span><span class="country">${esc(a.country)}</span><span class="title">${a.categorized?'Туризм · Бизнес · D / ВНЖ · Удалённая работа':esc(a.title)}</span></a>
       ${chips?`<div class="card-categories">${chips}</div>`:""}
-      <span class="date">${a.chatUpdated?`Чат проверен ${ruDate(a.chatUpdated)}`:a.categorized?`Обновлено ${ruDate(a.categoryUpdated)}`:`Актуально на ${ruDate(a.updated)}`}</span></li>`;
+      <span class="date">Обновлено ${ruDate(a.latestUpdated)}</span></li>`;
   }).join("\n");
   const content = `<main id="main" class="wrap">
   <section class="hero">
