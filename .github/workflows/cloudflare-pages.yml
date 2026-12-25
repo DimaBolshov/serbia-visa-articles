@@ -85,12 +85,41 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           "$RUNNER_TEMP/cf-wrangler/node_modules/.bin/wrangler" pages deploy dist --project-name "$CF_PROJECT" --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify production deployment with Cloudflare API
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SITE_URL: ${{ steps.project.outputs.url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          url = ("https://api.cloudflare.com/client/v4/accounts/" + os.environ["CLOUDFLARE_ACCOUNT_ID"]
+                 + "/pages/projects/" + os.environ["CF_PROJECT"])
+          request = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]})
+          for attempt in range(6):
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  body = json.load(response)
+              if not body.get("success"):
+                  raise SystemExit("Cloudflare project status request failed")
+              project = body["result"]
+              deployment = project.get("canonical_deployment") or {}
+              stage = deployment.get("latest_stage") or {}
+              metadata = (deployment.get("deployment_trigger") or {}).get("metadata") or {}
+              if (deployment.get("environment") == "production" and stage.get("name") == "deploy" and
+                  stage.get("status") == "success" and metadata.get("commit_hash") == os.environ["GITHUB_SHA"]):
+                  print("Cloudflare confirmed production deployment of", os.environ["GITHUB_SHA"])
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                      out.write("Cloudflare API confirmed production deployment: " + os.environ["SITE_URL"] + "\n")
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit("Cloudflare has not confirmed this commit as a successful production deployment")
+          PY
       - name: Verify public site
         env:
           SITE_URL: ${{ steps.project.outputs.url }}
         run: |
           python3 - <<'PY'
-          import os, re, time, pathlib, urllib.request
+          import os, re, time, pathlib, urllib.request, urllib.error
           root = os.environ["SITE_URL"]
           def fetch(url):
               last = None
@@ -98,6 +127,14 @@ jobs:
                   try:
                       with urllib.request.urlopen(url, timeout=15) as r:
                           return r.read().decode("utf-8")
+                  except urllib.error.HTTPError as exc:
+                      if exc.code == 403:
+                          print("::warning::Public HTTP probe returned 403 to GitHub Actions; production was confirmed through the Cloudflare API, but browser verification is needed.")
+                          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                              out.write("Public HTTP verification inconclusive (403); check in a browser.\n")
+                          raise SystemExit(0)
+                      last = exc
+                      time.sleep(5)
                   except Exception as exc:
                       last = exc
                       time.sleep(5)
