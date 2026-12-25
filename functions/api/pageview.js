@@ -6,6 +6,7 @@ const dailyLimit = 5000;
 export function normalizePath(path) {
   if (typeof path !== "string" || path.length > 180) return null;
   if (path === "/" || path === "/index.html") return "/";
+  if (["/providers","/providers/","/providers.html"].includes(path)) return "/providers";
   if (!/^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.html|\/)?$/.test(path)) return null;
   return path.replace(/(?:\.html|\/)$/,"");
 }
