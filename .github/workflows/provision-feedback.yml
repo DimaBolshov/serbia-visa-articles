@@ -67,3 +67,55 @@ jobs:
           assert (config.get("env_vars") or {}).get("FEEDBACK_RATE_SECRET",{}).get("type")=="secret_text"
           print("Production binding and rate-limit secret verified. No preview binding added.")
           PY
+      - name: Initialize private feedback and aggregate counters
+        run: |
+          python3 - <<'PY'
+          import json, os, sqlite3, urllib.request
+          schema = r"""
+          -- Private D1 queue. Never deploy reports or this database into static assets.
+          CREATE TABLE IF NOT EXISTS feedback_reports (
+            id TEXT PRIMARY KEY,
+            submitted_at TEXT NOT NULL,
+            page_path TEXT NOT NULL CHECK(length(page_path) BETWEEN 1 AND 256),
+            page_hash TEXT NOT NULL CHECK(length(page_hash)<=256),
+            visa_category TEXT NOT NULL CHECK(visa_category IN ('','tourism','business','national','nomad','transit')),
+            section_id TEXT NOT NULL CHECK(length(section_id)<=256),
+            report_type TEXT NOT NULL CHECK(report_type IN ('error','outdated','source','other')),
+            message TEXT NOT NULL CHECK(length(message) BETWEEN 10 AND 2000),
+            source_url TEXT NOT NULL CHECK(length(source_url)<=1000),
+            flags TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewed','dismissed'))
+          ) STRICT;
+          CREATE INDEX IF NOT EXISTS feedback_status_time ON feedback_reports(status, submitted_at);
+          CREATE TABLE IF NOT EXISTS feedback_rate (
+            day TEXT NOT NULL CHECK(length(day)=10),
+            bucket TEXT NOT NULL CHECK(length(bucket)=64 OR bucket='global'),
+            count INTEGER NOT NULL CHECK(count BETWEEN 1 AND 250),
+            PRIMARY KEY(day,bucket)
+          ) STRICT;
+          -- Only day, normalized page pathname and aggregate page-view count.
+          CREATE TABLE IF NOT EXISTS page_views (
+            day TEXT NOT NULL CHECK(length(day)=10),
+            page_path TEXT NOT NULL CHECK(length(page_path) BETWEEN 1 AND 180),
+            count INTEGER NOT NULL CHECK(count BETWEEN 1 AND 5000),
+            PRIMARY KEY(day,page_path)
+          ) STRICT;
+          
+          """
+          endpoint="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/d1/database/9e06ff9e-51fc-4952-94cc-bd2366f894d4/query"
+          def query(sql):
+              req=urllib.request.Request(endpoint,data=json.dumps({"sql":sql}).encode(),headers={"Authorization":"Bearer "+os.environ["CLOUDFLARE_API_TOKEN"],"Content-Type":"application/json"},method="POST")
+              with urllib.request.urlopen(req,timeout=30) as r: body=json.load(r)
+              if not body.get("success") or any(not x.get("success",True) for x in body.get("result",[])): raise SystemExit("D1 schema operation failed")
+              return body["result"]
+          current=""
+          for line in schema.splitlines(True):
+              current+=line
+              if sqlite3.complete_statement(current):
+                  query(current)
+                  current=""
+          if current.strip(): raise SystemExit("Incomplete SQL")
+          names={row["name"] for row in query("SELECT name FROM sqlite_master WHERE type='table'")[0]["results"]}
+          assert {"feedback_reports","feedback_rate","page_views"}.issubset(names)
+          print("All three private tables initialized and verified.")
+          PY
