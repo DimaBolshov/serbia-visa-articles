@@ -471,3 +471,35 @@ body { font-size:16px; line-height:1.65; }
 .read-block.fresh-chat > summary { background:var(--accent-soft); color:var(--text); }
 .read-block.fresh-chat .block-content { font-size:.93rem; }
 .read-block.fresh-chat .block-content ul { margin-bottom:.6em; }
+
+/* Month-by-month update history. Newest month first, details on demand. */
+.updated-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px; margin:0 0 6px!important; font-size:1rem!important; color:var(--text)!important; font-weight:700; }
+.updated-meta time { color:var(--accent); font-variant-numeric:tabular-nums; }
+.updated-label { font-weight:650; }
+.history-dates { font-size:.76rem!important; line-height:1.5; margin:0 0 8px!important; color:var(--muted)!important; }
+.update-history { background:var(--surface); border:1px solid var(--border); border-radius:14px; margin:15px 0 13px; padding:16px; }
+.update-history-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.update-history-head h2 { font-size:1.1rem; line-height:1.25; margin:2px 0 0; font-weight:750; color:var(--text); }
+.update-eyebrow { font-size:.66rem; font-weight:750; letter-spacing:.075em; color:var(--accent); }
+.update-count { font-size:.74rem; color:var(--muted); background:var(--surface-2); border-radius:7px; padding:5px 8px; white-space:nowrap; }
+.update-intro { font-size:.82rem; color:var(--muted); margin:8px 0 12px; max-width:78ch; }
+.update-months { display:grid; gap:6px; }
+.update-month { border:1px solid var(--border); border-radius:9px; overflow:hidden; background:var(--surface); }
+.update-month > summary { display:flex; align-items:center; gap:9px; cursor:pointer; list-style:none; padding:11px 12px; min-height:44px; font-weight:700; }
+.update-month > summary::-webkit-details-marker { display:none; }
+.update-month[open] > summary { background:var(--surface-2); border-bottom:1px solid var(--border); }
+.month-dot { width:9px; height:9px; border-radius:50%; background:var(--muted); flex:none; opacity:.65; }
+.update-month:first-child .month-dot { background:var(--accent); opacity:1; }
+.month-name { flex:1; font-size:.93rem; }
+.month-current { font-size:.69rem; color:var(--accent); background:var(--accent-soft); padding:3px 7px; border-radius:6px; font-weight:650; }
+.month-chevron { flex:none; height:9px; width:9px; border-bottom:2px solid var(--muted); border-right:2px solid var(--muted); transform:rotate(45deg); margin:0 3px 4px; }
+.update-month[open] .month-chevron { transform:rotate(225deg); margin:4px 3px 0; }
+.update-month ul { margin:0; padding:10px 13px 3px; list-style:none; display:grid; gap:9px; }
+.update-month li { display:flex; align-items:flex-start; gap:9px; line-height:1.5; font-size:.88rem; }
+.update-type { flex:none; margin-top:2px; padding:3px 6px; font-weight:700; font-size:.68rem; line-height:1.15; border-radius:5px; background:var(--surface-2); color:var(--muted); white-space:nowrap; }
+.update-chat { background:var(--chat-bg); color:var(--chat-fg); }
+.update-official { background:var(--accent-soft); color:var(--accent); }
+.update-detail-link { margin:7px 13px 12px; display:inline-block; font-size:.82rem; color:var(--accent); font-weight:650; }
+.update-month:not(:first-child) ul { padding-bottom:12px; }
+@media(max-width:760px){ .updated-meta{font-size:.93rem!important;} .history-dates{font-size:.71rem!important;} .update-history{padding:12px;margin:12px 0 9px;} .update-intro{font-size:.75rem;} .update-month > summary{padding:10px;} .update-month li{font-size:.81rem;gap:6px;} .update-month ul{padding:9px 10px 3px;} .update-detail-link{margin:7px 10px 11px;} }
+@media print { .update-month[open] > ul { display:block; } .update-month > ul { display:block!important; } }
