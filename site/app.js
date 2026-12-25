@@ -120,3 +120,132 @@
     update();
   }
 })();
+
+/* Private feedback. No visitor identity, cookies, or storage. */
+(() => {
+  if (typeof HTMLDialogElement === "undefined" || typeof fetch !== "function") return;
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "feedback-trigger";
+  trigger.textContent = "Сообщить об ошибке";
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-controls", "feedback-dialog");
+  const dialog = document.createElement("dialog");
+  dialog.id = "feedback-dialog";
+  dialog.className = "feedback-dialog";
+  dialog.setAttribute("aria-labelledby", "feedback-heading");
+  dialog.setAttribute("aria-describedby", "feedback-consent-description");
+  // Only constant markup; page context and server response are assigned with textContent.
+  dialog.innerHTML = `
+    <div class="feedback-top">
+      <h2 id="feedback-heading">Сообщить об ошибке</h2>
+      <button type="button" class="feedback-close" aria-label="Закрыть форму">×</button>
+    </div>
+    <p id="feedback-consent-description">Сообщение попадёт в закрытую очередь редактора. Оно не публикуется и не меняет статьи автоматически. Не указывайте ФИО, контакты, номера документов и другие личные данные.</p>
+    <p class="feedback-context" aria-live="polite"></p>
+    <form class="feedback-form">
+      <label for="feedback-type">Что нужно исправить?</label>
+      <select id="feedback-type" name="type">
+        <option value="error">Ошибка в статье</option>
+        <option value="outdated">Информация устарела</option>
+        <option value="source">Проблема с источником или ссылкой</option>
+        <option value="other">Другое</option>
+      </select>
+      <label for="feedback-message">Что не так и как исправить? (10–2000 символов)</label>
+      <textarea id="feedback-message" name="message" rows="5" minlength="10" maxlength="2000" required placeholder="Опишите проблему без личных данных."></textarea>
+      <label for="feedback-source">Ссылка на официальный источник (необязательно)</label>
+      <input id="feedback-source" name="source" type="url" inputmode="url" maxlength="1000" placeholder="https://…" autocomplete="off">
+      <div class="feedback-trap" aria-hidden="true"><label>Оставьте поле пустым<input name="website" tabindex="-1" autocomplete="off" maxlength="200"></label></div>
+      <label class="feedback-consent"><input name="consent" type="checkbox" required> Согласен отправить сообщение на частную ручную проверку. Я не указал личные данные.</label>
+      <button class="feedback-send" type="submit">Отправить сообщение</button>
+    </form>
+    <p class="feedback-status" role="status" aria-live="polite" tabindex="-1"></p>`;
+  document.body.append(trigger, dialog);
+  document.body.classList.add("feedback-enabled");
+  const form = dialog.querySelector("form");
+  const close = dialog.querySelector(".feedback-close");
+  const status = dialog.querySelector(".feedback-status");
+  const send = form.querySelector(".feedback-send");
+  let context = null, sending = false, succeeded = false;
+  const validAnchor = s => typeof s === "string" && s.length <= 256 && /^[\p{L}\p{N}_-]*$/u.test(s) ? s : "";
+  function pageContext() {
+    let hash = "";
+    try {
+      const decoded = decodeURIComponent(location.hash.slice(1));
+      if (document.getElementById(decoded)) hash = validAnchor(decoded);
+    } catch {}
+    const panel = document.querySelector("[data-visa-panel]:not([hidden])");
+    const category = panel?.dataset.visaPanel || "";
+    const scope = panel || document.querySelector("main");
+    let section = "";
+    // Find current reading position instead of using an old, stale URL fragment.
+    // For disclosures use the visible summary, not headings inside closed content.
+    const sections = [...(scope?.querySelectorAll("details[id], h2[id], h3[id], h4[id], section[id]") || [])];
+    const visible = sections.filter(el => el.getClientRects().length > 0 && !el.closest("[hidden]"));
+    let best = null;
+    for (const el of visible) {
+      const mark = el.matches("details") ? el.querySelector(":scope > summary") || el : el;
+      const rect = mark.getBoundingClientRect();
+      if (rect.height && rect.top <= Math.min(200, innerHeight * .35)) best = el;
+    }
+    if (!best) best = visible.find(el => el.getBoundingClientRect().top < innerHeight);
+    section = validAnchor(best?.id || "");
+    return {path: location.pathname, hash, category, section};
+  }
+  trigger.addEventListener("click", () => {
+    context = pageContext();
+    dialog.querySelector(".feedback-context").textContent = "Страница: " + (document.querySelector("h1")?.textContent?.trim() || "Главная") +
+      (context.category ? " · "+({"tourism":"туристическая","business":"деловая","national":"национальная","nomad":"удалённая работа","transit":"транзитная"}[context.category] || context.category) : "") +
+      (context.section ? " · раздел: " + context.section.replace(/-/g," ") : "");
+    if (succeeded) { form.reset(); form.hidden=false; status.textContent=""; succeeded=false; }
+    dialog.showModal();
+    form.elements.type.focus();
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => trigger.focus());
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending || !context) return;
+    sending = true; send.disabled = true; form.setAttribute("aria-busy","true");
+    status.textContent = "Отправляем сообщение…";
+    const fields = new FormData(form);
+    const payload = {...context, type:fields.get("type"), message:fields.get("message").trim(), source:fields.get("source").trim(),
+      website:fields.get("website"), consent:fields.has("consent")};
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("/api/feedback", {
+        method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit", redirect:"error",
+        cache:"no-store", referrerPolicy:"no-referrer", body:JSON.stringify(payload), signal:controller.signal
+      });
+      if (response.status === 202 && (await response.json()).ok === true) {
+        form.hidden=true; succeeded=true;
+        status.textContent="Спасибо! Сообщение отправлено на ручную проверку.";
+        status.focus();
+      } else {
+        let msg = "Не удалось отправить сообщение. Попробуйте позже.";
+        if (response.status === 429) msg="Достигнут дневной лимит сообщений. Попробуйте завтра.";
+        if (response.status === 400 || response.status === 413) msg="Проверьте длину текста и HTTPS-ссылку. Не используйте HTML и не указывайте электронную почту.";
+        status.textContent=msg;
+      }
+    } catch { status.textContent="Не удалось отправить сообщение. Текст сохранён в форме; попробуйте позже."; }
+    finally { clearTimeout(timeout);sending=false;send.disabled=false;form.removeAttribute("aria-busy"); }
+  });
+})();
+
+// Best-effort aggregate view, once per document load. No cookies or identifiers.
+(() => {
+  if (typeof fetch !== "function" || document.documentElement.dataset.pageviewSent) return;
+  document.documentElement.dataset.pageviewSent = "true";
+  const path = location.pathname;
+  if (path !== "/" && path !== "/index.html" && !/^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.html|\/)?$/.test(path)) return;
+  // Wait until a real page has loaded, not a hidden prerender.
+  const send = () => {
+    fetch("/api/pageview", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({path}), credentials:"omit", referrerPolicy:"no-referrer",
+      cache:"no-store", redirect:"error", keepalive:true}).catch(()=>{});
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange",send,{once:true});
+  else if (document.readyState === "complete") send();
+  else window.addEventListener("load",send,{once:true});
+})();
