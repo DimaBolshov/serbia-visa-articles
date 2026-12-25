@@ -169,12 +169,13 @@ function blocks(tokens, parse, {openIntro=false,sourceId}={}){
   const made=groups.map((g,i)=>{
     const body=nestedBlocks(g.tokens,parse);
     const id=g.id?` id="${escapeHtml(g.id)}"`:'';
-    const open=(openIntro&&i===0)?' open':'';
     const label=g.title.replace(/^\d+(?:\.\d+)*\.?\s+/,'')||g.title;
     const isChat=/саммари чата|практика заявителей|что сообщают заявители/i.test(label);
+    const isFresh=/^Практика заявителей — /i.test(label);
+    const open=((openIntro&&i===0)||isFresh)?' open':'';
     const type=isChat?' <span class="src-chat">чат</span>':'';
     const num=String(i+1).padStart(2,'0');
-    return `<details${id} class="read-block${isChat?' chat-block':''}"${open}><summary><span class="block-num">${num}</span><span class="block-name">${escapeHtml(label)}${type}</span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="block-content prose">${body}</div></details>`;
+    return `<details${id} class="read-block${isChat?' chat-block':''}${isFresh?' fresh-chat':''}"${open}><summary><span class="block-num">${num}</span><span class="block-name">${escapeHtml(label)}${type}</span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="block-content prose">${body}</div></details>`;
   });
   return made.join('\n')+sourceIndex(parse(tokens),sourceId);
 }
