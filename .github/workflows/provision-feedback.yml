@@ -119,3 +119,21 @@ jobs:
           assert {"feedback_reports","feedback_rate","page_views"}.issubset(names)
           print("All three private tables initialized and verified.")
           PY
+      - name: Verify and clean up synthetic smoke test
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          endpoint="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/d1/database/9e06ff9e-51fc-4952-94cc-bd2366f894d4/query"
+          marker="Тестовая запись редактора: проверка формы 25.12.2026 VFB-7Q2M. Удалить после проверки."
+          def query(sql,params=[]):
+              req=urllib.request.Request(endpoint,data=json.dumps({"sql":sql,"params":params}).encode(),headers={"Authorization":"Bearer "+os.environ["CLOUDFLARE_API_TOKEN"],"Content-Type":"application/json"},method="POST")
+              with urllib.request.urlopen(req,timeout=30) as r: body=json.load(r)
+              if not body.get("success") or any(not x.get("success",True) for x in body.get("result",[])): raise SystemExit("D1 smoke operation failed")
+              return body["result"][0]
+          row=query("SELECT count(*) AS n FROM feedback_reports WHERE message=? AND page_path=? AND status='new'",[marker,"/articles/bulgaria-tourist-visa-russians-serbia"])["results"][0]
+          assert row["n"]==1, "The synthetic feedback report was not found exactly once"
+          assert query("DELETE FROM feedback_reports WHERE message=? AND page_path=? AND status='new'",[marker,"/articles/bulgaria-tourist-visa-russians-serbia"])["meta"]["changes"]==1
+          row=query("SELECT EXISTS(SELECT 1 FROM page_views WHERE page_path=? AND day=date('now') AND count>=1) AS ok",["/articles/bulgaria-tourist-visa-russians-serbia"])["results"][0]
+          assert row["ok"]==1, "No pageview recorded for the test page"
+          print("Feedback delivery verified, synthetic entry removed, aggregate pageview verified. No real reports or counts disclosed.")
+          PY
