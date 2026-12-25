@@ -1,0 +1,37 @@
+name: Configure Gmail relay verifier
+on:
+  push:
+    branches: [setup/private-feedback-d1]
+permissions:
+  contents: read
+jobs:
+  setup:
+    if: github.ref == 'refs/heads/setup/private-feedback-d1'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Configure only the digest of the private Google credential
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          url="https://api.cloudflare.com/client/v4/accounts/60aae10ece4b44c5a0d083413f923e1c/pages/projects/visa-rus-serbia"
+          def api(method="GET",payload=None):
+              req=urllib.request.Request(url,method=method,data=json.dumps(payload).encode() if payload is not None else None,headers={"Authorization":"Bearer "+os.environ["CLOUDFLARE_API_TOKEN"],"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=30) as r: body=json.load(r)
+              assert body["success"]
+              return body["result"]
+          p=api()
+          assert p["name"]=="visa-rus-serbia" and p["production_branch"]=="main"
+          prod=p["deployment_configs"]["production"]
+          assert prod["d1_databases"]["FEEDBACK_DB"]["id"]=="9e06ff9e-51fc-4952-94cc-bd2366f894d4"
+          assert prod["env_vars"]["FEEDBACK_RATE_SECRET"]["type"]=="secret_text"
+          digest="b672eaa2b482e0bbef8e07dc100ebf2a9a8200676203f1aec0b5427ad78e93ff"
+          if "PROVIDER_NOTIFY_HASH" in prod["env_vars"]: raise SystemExit("Verifier already configured; refusing silent replacement")
+          api("PATCH",{"deployment_configs":{"production":{"env_vars":{"PROVIDER_NOTIFY_HASH":{"type":"secret_text","value":digest}}}}})
+          after=api()["deployment_configs"]["production"]
+          assert after["env_vars"]["PROVIDER_NOTIFY_HASH"]["type"]=="secret_text"
+          assert after["env_vars"]["FEEDBACK_RATE_SECRET"]["type"]=="secret_text"
+          assert after["d1_databases"]["FEEDBACK_DB"]["id"]=="9e06ff9e-51fc-4952-94cc-bd2366f894d4"
+          print("Mail relay digest configured; raw credential never left the private Google project.")
+          PY
