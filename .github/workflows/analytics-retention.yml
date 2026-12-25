@@ -1,0 +1,59 @@
+name: Clean expired opt-in visitor analytics
+
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unique-visitor-retention
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Delete expired opt-in analytics
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.request
+
+          token = os.environ.get("CLOUDFLARE_API_TOKEN")
+          if not token:
+              sys.exit("Retention cleanup unavailable: missing credential.")
+          url = ("https://api.cloudflare.com/client/v4/accounts/"
+                 "60aae10ece4b44c5a0d083413f923e1c/d1/database/"
+                 "9e06ff9e-51fc-4952-94cc-bd2366f894d4/query")
+          statements = (
+              "DELETE FROM unique_visit_daily WHERE day < date('now','-29 days')",
+              "DELETE FROM unique_visit_budget WHERE day < date('now','-29 days')",
+          )
+          try:
+              for sql in statements:
+                  req = urllib.request.Request(
+                      url, method="POST",
+                      headers={"Authorization": "Bearer " + token,
+                               "Content-Type": "application/json"},
+                      data=json.dumps({"sql": sql}).encode("utf-8"))
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.load(response)
+                  if (not data.get("success") or
+                      not isinstance(data.get("result"), list) or
+                      not data["result"] or
+                      not all(r.get("success") is True for r in data["result"])):
+                      sys.exit("Retention cleanup rejected; check D1 permission/configuration.")
+          except Exception:
+              # Never print upstream response, token, query metadata or rows.
+              sys.exit("Retention cleanup failed; check D1 permission/configuration.")
+          print("Opt-in analytics retention cleanup completed.")
+          PY

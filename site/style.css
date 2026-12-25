@@ -581,3 +581,20 @@ body { font-size:16px; line-height:1.65; }
   #provider-form fieldset { padding:10px; }
   .provider-submit { width:100%; }
 }
+
+/* Opt-in privacy banner in normal document flow: never overlays content,
+   feedback trigger, provider forms, or mobile keyboard. Equal-weight choices. */
+.unique-consent { background:var(--surface); border-bottom:1px solid var(--border); }
+.unique-consent-inner { display:flex; align-items:center; gap:14px 24px; justify-content:space-between; padding-top:14px; padding-bottom:14px; }
+.unique-consent h2 { font-size:1rem; line-height:1.3; margin:0 0 6px; }
+.unique-consent p { max-width:70ch; font-size:.9rem; line-height:1.5; margin:0; color:var(--muted); }
+.unique-consent-actions { display:flex; flex-wrap:wrap; gap:8px; flex:0 0 auto; max-width:440px; }
+.unique-consent-actions button,.unique-settings-button { min-height:44px; padding:8px 12px; font:600 .9rem/1.3 var(--font); color:var(--text); background:var(--surface-2); border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+.unique-consent-actions button:hover,.unique-settings-button:hover { border-color:var(--accent); }
+.unique-settings { margin-top:20px; }
+.unique-settings-state { margin:6px 0 0; color:var(--muted); font-size:.85rem; }
+@media(max-width:760px){
+  .unique-consent-inner { flex-direction:column; align-items:stretch; gap:10px; }
+  .unique-consent-actions { max-width:none; width:100%; }
+  .unique-consent-actions button { flex:1 1 140px; }
+}

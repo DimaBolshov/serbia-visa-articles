@@ -283,3 +283,124 @@
     finally{clearTimeout(timer);sending=false;button.disabled=false;form.removeAttribute("aria-busy");}
   });
 })();
+
+/* Optional browser-level statistics. Existing anonymous pageview counts above
+   are independent. Do not generate a token or send a unique hit until opt-in. */
+(() => {
+  if(typeof fetch!=="function"||typeof globalThis.crypto?.getRandomValues!=="function")return;
+  const preferenceKey="visa-unique-consent-v1", tokenKey="visa-unique-token-v1";
+  const lifetime=30*24*60*60*1000;
+  const footer=document.querySelector(".site-footer .wrap");
+  const notice=document.querySelector(".site-notice");
+  if(!footer||!notice)return;
+  let sent=false,loadReady=document.readyState==="complete",pending=null,openedBySettings=false;
+  let memoryChoice=null;
+  const get=k=>{try{return localStorage.getItem(k);}catch{return null;}};
+  const set=(k,v)=>{try{localStorage.setItem(k,v);return localStorage.getItem(k)===v;}catch{return false;}};
+  const remove=k=>{try{localStorage.removeItem(k);}catch{}};
+  const choice=()=>memoryChoice||get(preferenceKey);
+  function record(allowExpired=false){
+    try{
+      const x=JSON.parse(get(tokenKey)||"null");
+      if(!x||typeof x.id!=="string"||!/^[0-9a-f]{32}$/.test(x.id)||!Number.isSafeInteger(x.expiresAt))return null;
+      if(!allowExpired&&(x.expiresAt<=Date.now()||x.expiresAt>Date.now()+lifetime))return null;
+      return x;
+    }catch{return null;}
+  }
+  function token(){
+    if(choice()!=="yes"||get(preferenceKey)!=="yes")return null;
+    let x=record();
+    if(!x){
+      remove(tokenKey);
+      x={id:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join(""),expiresAt:Date.now()+lifetime};
+      if(!set(tokenKey,JSON.stringify(x)))return null;
+    }
+    // A simultaneous withdrawal in another tab must stop a new request.
+    if(get(preferenceKey)!=="yes"){remove(tokenKey);return null;}
+    return x.id;
+  }
+  function post(action,id,signal){
+    return fetch("/api/unique-visit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action,token:id,consent:action==="view"}),credentials:"omit",referrerPolicy:"no-referrer",
+      cache:"no-store",redirect:"error",keepalive:true,signal});
+  }
+  function maybeSend(){
+    if(sent||!loadReady||document.prerendering||choice()!=="yes")return;
+    const id=token();
+    if(!id)return;
+    sent=true;
+    // Track the one in-flight hit so withdrawing can wait for it before deletion.
+    pending=post("view",id).catch(()=>null);
+  }
+  const controls=document.createElement("section");
+  controls.className="unique-consent";
+  controls.id="unique-consent";
+  controls.setAttribute("aria-labelledby","unique-consent-title");
+  controls.innerHTML=`<div class="wrap unique-consent-inner">
+    <div><h2 id="unique-consent-title">Дополнительная статистика</h2>
+    <p>По вашему желанию мы запомним случайный код браузера на 30 дней, чтобы считать повторные визиты. Без имени, IP-адреса, истории страниц и рекламы. Общий счётчик просмотров без кода работает независимо. Можно отказаться и изменить выбор внизу любой страницы.</p></div>
+    <div class="unique-consent-actions"><button type="button" data-unique-choice="yes">Разрешить анонимную статистику</button><button type="button" data-unique-choice="no">Без статистики</button></div>
+  </div>`;
+  controls.hidden=true;
+  notice.insertAdjacentElement("afterend",controls);
+  const settings=document.createElement("div");
+  settings.className="unique-settings";
+  settings.innerHTML=`<button type="button" class="unique-settings-button" aria-controls="unique-consent" aria-expanded="false">Настройки статистики</button><p class="unique-settings-state" role="status" aria-live="polite"></p>`;
+  footer.append(settings);
+  const open=settings.querySelector("button"), status=settings.querySelector(".unique-settings-state");
+  function update(message){
+    if(message){status.textContent=message;return;}
+    const flag=choice();
+    status.textContent=flag==="yes"?"Дополнительная статистика разрешена.":flag==="no"?"Дополнительная статистика отключена.":"Выбор ещё не сделан.";
+  }
+  function show(scroll=false){
+    controls.hidden=false;open.setAttribute("aria-expanded","true");
+    if(scroll){openedBySettings=true;controls.scrollIntoView({block:"nearest",behavior:"auto"});controls.querySelector("button").focus();}
+  }
+  function hide(restoreFocus=false){
+    controls.hidden=true;open.setAttribute("aria-expanded","false");
+    if(restoreFocus){
+      if(openedBySettings)open.focus();
+      else {const main=document.querySelector("main");if(main){main.setAttribute("tabindex","-1");main.focus({preventScroll:true});}}
+    }
+    openedBySettings=false;
+  }
+  open.addEventListener("click",()=>{if(controls.hidden)show(true);else hide(true);});
+  controls.querySelector('[data-unique-choice="yes"]').addEventListener("click",()=>{
+    memoryChoice="yes";
+    if(!set(preferenceKey,"yes")){
+      memoryChoice="no";remove(tokenKey);hide(true);update("Не удалось сохранить выбор в браузере. Дополнительная статистика отключена.");return;
+    }
+    hide(true);update();maybeSend();
+  });
+  controls.querySelector('[data-unique-choice="no"]').addEventListener("click",async()=>{
+    const previous=record(true);
+    memoryChoice="no";const saved=set(preferenceKey,"no");remove(tokenKey);
+    hide(true);update(saved?"Дополнительная статистика отключена.":"Дополнительная статистика отключена, но браузер не сохранил выбор.");
+    // No new hit can occur once consent is revoked. The raw credential is removed
+    // immediately; the one best-effort deletion uses only this browser's old token.
+    if(previous){
+      try{
+        if(pending)await Promise.race([pending,new Promise(resolve=>setTimeout(resolve,2500))]);
+        const r=await post("forget",previous.id);
+        if(choice()==="no"&&r.status!==204)update("Статистика отключена. Удаление прежних данных не подтверждено; они будут очищены по сроку хранения.");
+      }catch{if(choice()==="no")update("Статистика отключена. Удаление прежних данных не подтверждено; они будут очищены по сроку хранения.");}
+    }
+  });
+  window.addEventListener("storage",event=>{
+    if(event.key===preferenceKey||event.key===null){
+      memoryChoice=null;
+      if(choice()!=="yes"){remove(tokenKey);update();if(choice()==="no")hide();}
+      else {hide();update();maybeSend();}
+    }
+  });
+  const initial=choice();
+  if(initial!=="yes"){
+    remove(tokenKey);
+    if(initial!=="no")show();
+  }else if(!record())remove(tokenKey);
+  update();
+  if(!loadReady)window.addEventListener("load",()=>{loadReady=true;maybeSend();},{once:true});
+  if(document.prerendering)document.addEventListener("prerenderingchange",maybeSend,{once:true});
+  maybeSend();
+})();
