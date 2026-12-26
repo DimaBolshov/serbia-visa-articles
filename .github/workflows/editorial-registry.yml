@@ -1,0 +1,49 @@
+name: Editorial source registry
+on:
+  pull_request:
+    paths:
+      - 'internal/editorial-sources.json'
+      - 'scripts/editorial_registry.py'
+      - 'migrations/editorial-registry.sql'
+      - 'tests/editorial_registry_test.py'
+      - '.github/workflows/editorial-registry.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'internal/editorial-sources.json'
+      - 'scripts/editorial_registry.py'
+      - 'migrations/editorial-registry.sql'
+      - 'tests/editorial_registry_test.py'
+      - '.github/workflows/editorial-registry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editorial-registry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/editorial_registry.py validate
+      - run: python3 -m unittest discover -s tests -p editorial_registry_test.py
+  sync-production:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Sync operator-only D1 registry and verify exact records
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 60aae10ece4b44c5a0d083413f923e1c
+          EDITORIAL_D1_DATABASE_ID: 9e06ff9e-51fc-4952-94cc-bd2366f894d4
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EDITORIAL_COMMUNITY_SOURCES: ${{ secrets.EDITORIAL_COMMUNITY_SOURCES }}
+        run: python3 scripts/editorial_registry.py sync

@@ -1,0 +1,1621 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "article": "albania-tourist-visa-russians-serbia",
+      "country": "Албания",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Албании в Белграде",
+          "url": "https://ambasadat.gov.al/serbia/en/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Консульский отдел Белграда",
+          "url": "https://ambasadat.gov.al/serbia/contact-the-consular-office/",
+          "contact": {
+            "email": "consulate.belgrade@mfa.gov.al",
+            "phone": "+381 11 3066642",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: визовый режим",
+          "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Электронная виза",
+          "url": "https://e-visa.al/apply",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Тарифы электронных виз",
+          "url": "https://e-visa.al/documents/tarifat-e-vizes.docx",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "australia-transit-visa-russians-serbia",
+      "country": "Австралия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство в Сербии: визы и миграция",
+          "url": "https://serbia.embassy.gov.au/bgde/Visas_and_Migration.html",
+          "contact": {
+            "phone": "+61 2 6196 0196",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Home Affairs: виза 771",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Транзит без визы",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771/travellers-eligible-to-transit-without-visa",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "ImmiAccount",
+          "url": "https://online.immi.gov.au/lusc/login",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Сроки рассмотрения",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times?visatype=771",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "austria-tourist-visa-russians-serbia",
+      "country": "Австрия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Австрии в Белграде",
+          "url": "https://www.bmeia.gv.at/oeb-belgrad/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Адрес и время работы",
+          "url": "https://www.bmeia.gv.at/oeb-belgrad/ueber-uns/anfahrt-und-oeffnungszeiten",
+          "contact": {
+            "address": "Kneza Sime Markovića 2, 11000 Beograd",
+            "phone": "+381 11 333 65 00",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Визовый отдел: визы",
+          "url": "https://www.bmeia.gv.at/oeb-belgrad/reisen-nach-oesterreich/einreise-und-aufenthalt/visum",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "visa-centre",
+          "title": "VFS Global: Сербия",
+          "url": "https://visa.vfsglobal.com/srb/en/aut/visa-type",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "migration",
+          "title": "ВНЖ",
+          "url": "https://www.bmeia.gv.at/sr/oeb-belgrad/reisen-nach-oesterreich/aufenthaltstitel",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: общие визовые правила",
+          "url": "https://www.bmeia.gv.at/en/entry-and-residence/visa",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "belgium-tourist-visa-russians-serbia",
+      "country": "Бельгия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Бельгии: Белград",
+          "url": "https://serbia.diplomatie.belgium.be/en/embassy-belgrade/about-us",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Контакты посольства",
+          "url": "https://serbia.diplomatie.belgium.be/en/embassy-belgrade/contact-our-embassy-belgrade",
+          "contact": {
+            "address": "Krunska 18, 11000 Beograd",
+            "email": "belgrade@diplobel.fed.be",
+            "phone": "+381 11 323 00 16",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Визы из Сербии",
+          "url": "https://serbia.diplomatie.belgium.be/en/travel-belgium/visa-belgium",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "VisaOnWeb",
+          "url": "https://visaonweb.diplomatie.be/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Консульские сборы",
+          "url": "https://diplomatie.belgium.be/en/belgians-abroad/consular-fees",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Иммиграционная служба: визы",
+          "url": "https://dofi.ibz.be/en/themes/faq/visa",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "bulgaria-tourist-visa-russians-serbia",
+      "country": "Болгария",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Болгарии в Белграде",
+          "url": "https://www.mfa.bg/en/embassies/serbia",
+          "contact": {
+            "address": "Посольство: Birčaninova 26; консульский отдел: Svetogorska 36, Beograd",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "consulate",
+          "title": "Генеральное консульство в Нише",
+          "url": "https://www.mfa.bg/en/embassies/serbiagc",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "МИД: сведения о представительстве",
+          "url": "https://www.mfa.bg/en/embassyinfo/serbia",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: визы в Болгарию",
+          "url": "https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "МИД: сборы",
+          "url": "https://www.mfa.bg/en/services-travel/consular-services/fees",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Чеклист визы D",
+          "url": "https://www.mfa.bg/upload/716/VISA_TYPE_D.pdf",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "law",
+          "title": "Государственный вестник: тариф D с 2027",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248479",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "china-tourist-visa-russians-serbia",
+      "country": "Китай",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство КНР в Сербии: консульские объявления",
+          "url": "https://rs.china-embassy.gov.cn/lsyw/tongzhi/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Посольство КНР: правила виз",
+          "url": "https://rs.china-embassy.gov.cn/srp/lsyw/qz/202507/t20250724_11676398.htm",
+          "contact": {
+            "address": "Augusta Cesarca 2V, 11000 Beograd; postal: Užička 25",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "МИД КНР: визовая анкета",
+          "url": "https://consular.mfa.gov.cn/VISA/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "visa-centre",
+          "title": "Официальный визовый портал",
+          "url": "https://www.visaforchina.cn/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "entry",
+          "title": "Национальная иммиграционная администрация",
+          "url": "https://en.nia.gov.cn/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "croatia-tourist-visa-russians-serbia",
+      "country": "Хорватия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Хорватии в Сербии",
+          "url": "https://mvep.gov.hr/rs",
+          "contact": {
+            "address": "Kneza Miloša 62; консульский отдел: Kneza Miloša 82/I, Beograd",
+            "email": "crocons.beograd@mvep.hr",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "consulate",
+          "title": "Генеральное консульство в Суботице",
+          "url": "https://mvep.gov.hr/gksubotica",
+          "contact": {
+            "address": "Maksima Gorkog 6, Subotica",
+            "email": "gkrh.subotica@mvep.hr",
+            "phone": "+381 24 656 906",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "visa-centre",
+          "title": "VFS Global: Сербия",
+          "url": "https://visa.vfsglobal.com/srb/en/hrv/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "VFS: контакты",
+          "url": "https://visa.vfsglobal.com/srb/en/hrv/contact-us",
+          "contact": {
+            "phone": "+381 11 4221481",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "news",
+          "title": "VFS: распределение подачи",
+          "url": "https://visa.vfsglobal.com/srb/en/hrv/news/distribution-of-places-for-application",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "CroVisa",
+          "url": "https://crovisa.mvep.hr/?lang=en",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "МИД: сборы",
+          "url": "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/fees/22824",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "МВД: временное пребывание",
+          "url": "https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-third-countrynationals/281661",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "contact",
+          "title": "МИД: список представительств Хорватии в Сербии",
+          "url": "https://mvep.gov.hr/embassies-and-consulates/embassies-of-the-republic-of-croatia-in-the-world/244601?country=121",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        }
+      ]
+    },
+    {
+      "article": "cyprus-tourist-visa-russians-serbia",
+      "country": "Кипр",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Кипра в Белграде",
+          "url": "https://www.gov.cy/mfa-embassybelgrade/en/",
+          "contact": {
+            "address": "Generala Save Grujića 18, Dedinje, Beograd",
+            "email": "BelgradeConsular@mfa.gov.cy",
+            "phone": "+381 11 362 0002",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Часы работы и праздники",
+          "url": "https://www.gov.cy/mfa-embassybelgrade/en/the-embassy/working-hours-and-holidays/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Консульский отдел: визы",
+          "url": "https://www.gov.cy/mfa-embassybelgrade/en/consular-services/visa-information/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "МИД: условия виз",
+          "url": "https://www.gov.cy/en/information/visas/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "МИД: освобождение от визы",
+          "url": "https://www.gov.cy/mfa/en/documents/categories-of-persons-and-countries-whose-nationals-do-not-require-a-visa/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "france-tourist-visa-russians-serbia",
+      "country": "Франция",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Франции: консульские визы",
+          "url": "https://rs.diplomatie.gouv.fr/fr/demander-un-visa",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission",
+          "contact": {
+            "address": "Pariska 11, 11000 Beograd",
+            "email": "visas.belgrade-amba@diplomatie.gouv.fr",
+            "status": "from-current-guide-verify-before-use"
+          }
+        },
+        {
+          "kind": "rules",
+          "title": "France-Visas: Сербия",
+          "url": "https://france-visas.gouv.fr/serbie",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "France-Visas: визовый помощник",
+          "url": "https://france-visas.gouv.fr/web/france-visas/assistant-visa",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "France-Visas: новости",
+          "url": "https://france-visas.gouv.fr/actualites",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "France-Visas: тарифы",
+          "url": "https://france-visas.gouv.fr/documents/d/france-visas/frais-de-visa-francais",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Долгосрочные визы",
+          "url": "https://france-visas.gouv.fr/en/visa-de-long-sejour",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Транзит через аэропорт",
+          "url": "https://www.france-visas.gouv.fr/ru/visa-de-transit-aeroportuaire",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "germany-tourist-visa-russians-serbia",
+      "country": "Германия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Германии: визы для граждан РФ",
+          "url": "https://belgrad.diplo.de/rs-de/service/05-visaeinreise/informationenfuerrussischestaatsangehoerige",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Визы до 90 дней",
+          "url": "https://belgrad.diplo.de/rs-de/service/05-visaeinreise/kurzaufenthaltebis90tagen",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "visa-centre",
+          "title": "VisaMetric: Сербия, офис",
+          "url": "https://www.visametric.com/Serbia/Germany/en/office",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission",
+          "contact": {
+            "address": "Makedonska 30 (Euro Centar), Beograd",
+            "email": "info.serbia@visametric.com",
+            "phone": "+381 11 441 48 88",
+            "status": "from-current-guide-verify-before-use"
+          }
+        },
+        {
+          "kind": "fees",
+          "title": "VisaMetric: национальные визы и сборы",
+          "url": "https://www.visametric.com/Serbia/Germany/de/p/gebuehren-national",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Национальные визы: запись",
+          "url": "https://www.visametric.com/Serbia/Germany/en/p/book-an-appointment-national-visa",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Make it in Germany: типы виз",
+          "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "greece-tourist-visa-russians-serbia",
+      "country": "Греция",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Греции в Сербии",
+          "url": "https://www.mfa.gr/missions/serbia/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Консульский отдел",
+          "url": "https://www.mfa.gr/serbia/presveia/sections/proxeniko-grapheio.html",
+          "contact": {
+            "email": "grcon.bel@mfa.gr",
+            "phone": "+381 11 3341507",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "news",
+          "title": "Консульские новости",
+          "url": "https://www.mfa.gr/serbia/sr/the-embassy/consular-news/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Визы в Сербии",
+          "url": "https://www.mfa.gr/serbia/sr/services/vize/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Национальные визы",
+          "url": "https://www.mfa.gr/serbia/sr/services/vize/nacionalne-vize.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Миграционная служба",
+          "url": "https://applications.migration.gov.gr/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "МИД: digital nomad",
+          "url": "https://www.mfa.gr/en/services/working-in-greece-as-a-digital-nomad/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "hungary-tourist-visa-russians-serbia",
+      "country": "Венгрия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Венгрии в Белграде: консульская информация",
+          "url": "https://belgrad.mfa.gov.hu/sr/konzuli-informacio",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Белград: контакты",
+          "url": "https://belgrad.mfa.gov.hu/hu/elerhetosegek",
+          "contact": {
+            "address": "Krunska 72, вход Kneginje Zorke 74, Beograd",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Белград: общая визовая информация",
+          "url": "https://belgrad.mfa.gov.hu/hu/general-information",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "consulate",
+          "title": "Суботица: шенгенские визы",
+          "url": "https://szabadka.mfa.gov.hu/hu/short-term-stay-schengen-visa/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "portal",
+          "title": "Запись",
+          "url": "https://konzinfobooking.mfa.gov.hu/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Белград: долгосрочные визы",
+          "url": "https://belgrad.mfa.gov.hu/hu/long-term-visa",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Миграционная служба OIF",
+          "url": "https://oif.gov.hu/en",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "OIF: сборы",
+          "url": "https://oif.gov.hu/en/procedural-fees-2",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "OIF: White Card",
+          "url": "https://oif.gov.hu/en/white-card---residency-for-digital-nomads",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "italy-tourist-visa-russians-serbia",
+      "country": "Италия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Италии в Белграде: визы",
+          "url": "https://ambbelgrado.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Контакты посольства",
+          "url": "https://ambbelgrado.esteri.it/it/chi-siamo/contatti/",
+          "contact": {
+            "address": "Bircaninova 9 (Visa Office), Bircaninova 11 (посольство), Beograd",
+            "email": "visti.belgrado@esteri.it",
+            "phone": "+381 11 3066153",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Визовые правила по Сербии",
+          "url": "https://ambbelgrado.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-english-version/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "FAQ консульства",
+          "url": "https://ambbelgrado.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/faqs-domande-frequenti-sui-visti/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Prenot@mi: запись",
+          "url": "https://prenotami.esteri.it/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "МИД: визовый помощник",
+          "url": "https://vistoperitalia.esteri.it/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Сборы и сроки",
+          "url": "https://ambbelgrado.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/tariffe-e-tempi-di-rilascio-di-un-visto/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Согласованный чеклист для Сербии",
+          "url": "https://ambbelgrado.esteri.it/wp-content/uploads/2026/11/Serbia_EN.pdf",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "japan-tourist-visa-russians-serbia",
+      "country": "Япония",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Японии в Сербии",
+          "url": "https://www.yu.emb-japan.go.jp/itpr_sr/ambasada.html",
+          "contact": {
+            "address": "Trešnjinog cveta 13, Novi Beograd",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Консульские услуги",
+          "url": "https://www.yu.emb-japan.go.jp/itpr_sr/konzularne.html",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Визы: порядок подачи",
+          "url": "https://www.yu.emb-japan.go.jp/itpr_sr/konzularne_003.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: визы для россиян",
+          "url": "https://www.mofa.go.jp/j_info/visit/visa/short/russia.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "МИД: eVisa",
+          "url": "https://www.mofa.go.jp/j_info/visit/visaonline.html",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "montenegro-tourist-visa-russians-serbia",
+      "country": "Черногория",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Черногории в Белграде",
+          "url": "https://www.gov.me/ambasada-beograd",
+          "contact": {
+            "address": "Knez Mihajlova 10/IV, Beograd",
+            "email": "emb.belgrade@mfa.gov.me",
+            "phone": "+381 11 2662 300",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "consulate",
+          "title": "Генеральное консульство Сремски-Карловци",
+          "url": "https://www.gov.me/en/consulate-general-sremski-karlovci",
+          "contact": {
+            "address": "Trg Branka Radičevića 1, Sremski Karlovci",
+            "email": "genkonz.rs@mfa.gov.me",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "entry",
+          "title": "МИД: визовый режим",
+          "url": "https://www.gov.me/en/article/visas-and-visa-regime",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "МИД: изменения режима с 1 ноября",
+          "url": "https://www.gov.me/clanak/izmjene-viznog-rezima-koje-se-primjenjuju-od-1-novembra-2026-godine-servisne-informacije",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Официальный портал digital nomads",
+          "url": "https://digitalnomads.gov.me/article/legal-status-for-nomads?preview_mode=true",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "netherlands-tourist-visa-russians-serbia",
+      "country": "Нидерланды",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство в Белграде",
+          "url": "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/serbia/embassy-belgrade",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission",
+          "contact": {
+            "email": "bel-ca@minbuza.nl",
+            "phone": "+381 11 202 3900",
+            "status": "from-current-guide-verify-before-use"
+          }
+        },
+        {
+          "kind": "rules",
+          "title": "Шенген: подача из Сербии",
+          "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-serbia",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Запись в Сербии",
+          "url": "https://www.netherlandsworldwide.nl/making-appointment/serbia",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Консульские сборы в Сербии",
+          "url": "https://www.netherlandsworldwide.nl/consular-fees/serbia",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "MVV: подача из Сербии",
+          "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/mvv-long-stay/apply-serbia",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "IND: сборы",
+          "url": "https://ind.nl/en/fees-costs-of-an-application",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "IND: новости для работодателей",
+          "url": "https://ind.nl/en/business-newsletter",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Проверка транзитной визы",
+          "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required-transit-netherlands",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "north-macedonia-tourist-visa-russians-serbia",
+      "country": "Северная Македония",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "МИД: перечень представительства в Сербии",
+          "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/dali-ti-e-potrebna-viza?region=europe",
+          "note": "Белград: Gospodar Jevremova 34; belgrade@mfa.gov.mk; +381 11 328 49 24 / +381 11 328 49 67 (по справочнику, сверять перед визитом).",
+          "contact": {
+            "address": "Gospodar Jevremova 34, Beograd",
+            "email": "belgrade@mfa.gov.mk",
+            "phone": "+381 11 328 49 24 / +381 11 328 49 67",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "entry",
+          "title": "МИД: условия въезда",
+          "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/informacii-za-vlez-vo-rsm",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: процедура визы",
+          "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/postapka-za-izdavanje-na-viza",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "contact",
+          "title": "Контакты МИД",
+          "url": "https://mfa.gov.mk/en-GB/kontakt/kontakt",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "news",
+          "title": "МИД: пресс-релизы",
+          "url": "https://mfa.gov.mk/mk-MK/odnosi-so-javnost/soopstenija",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "poland-visa-d-russians-serbia",
+      "country": "Польша",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Польши в Сербии",
+          "url": "https://www.gov.pl/web/serbia/ambasada",
+          "contact": {
+            "address": "Neznanog junaka 1a, 11040 Beograd (временный адрес)",
+            "email": "belgrad.konsul@msz.gov.pl",
+            "phone": "+381 11 206 53 14",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Консульский отдел и часы",
+          "url": "https://www.gov.pl/web/serbia/godziny-przyjec-interesantow-w-wydziale-konsularnym",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Визы C: Сербия",
+          "url": "https://www.gov.pl/web/serbia/wiza-typu-c",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Визы D: Сербия",
+          "url": "https://www.gov.pl/web/serbia/wiza-typu-d",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "e-Konsulat",
+          "url": "https://secure.e-konsulat.gov.pl/placowki/155",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Консульские сборы",
+          "url": "https://www.gov.pl/web/serbia/oplaty-konsularne",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Пограничная служба: ограничения",
+          "url": "https://www.strazgraniczna.pl/pl/cudzoziemcy/obowiazujace-ograniczenia/13494,dok.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "portugal-tourist-visa-russians-serbia",
+      "country": "Португалия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Португалии в Белграде",
+          "url": "https://belgrado.embaixadaportugal.mne.gov.pt/en/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Контакты посольства",
+          "url": "https://belgrado.embaixadaportugal.mne.gov.pt/en/the-embassy/contacts",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Консульская информация",
+          "url": "https://belgrado.embaixadaportugal.mne.gov.pt/en/consular-section/general-information",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "Посольство: визовая процедура",
+          "url": "https://belgrado.embaixadaportugal.mne.gov.pt/en/the-embassy/news/visas-procedures",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "МИД: визовый портал",
+          "url": "https://vistos.mne.gov.pt/en/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Визовые сборы",
+          "url": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/visa-fees",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "AIMA: работа и ВНЖ",
+          "url": "https://aima.gov.pt/pt/trabalhar",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "law",
+          "title": "Официальный вестник",
+          "url": "https://diariodarepublica.pt/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "romania-tourist-visa-russians-serbia",
+      "country": "Румыния",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Румынии в Белграде",
+          "url": "https://belgrad.mae.ro/en/node/836",
+          "contact": {
+            "address": "Mihaila Avramovića 12, entrance B, Dedinje, Beograd",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: процедура подачи",
+          "url": "https://www.mae.ro/en/node/30325",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Электронная подача eViza",
+          "url": "https://evisa.mae.ro/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Визовые сборы eViza",
+          "url": "https://eviza.mae.ro/VisaFees",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "IGI: иммиграционная информация",
+          "url": "https://igi.mai.gov.ro/en/coming-travelling-to-romania/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Work in Romania",
+          "url": "https://workinromania.gov.ro/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Пограничная полиция: граждане РФ",
+          "url": "https://www.politiadefrontiera.ro/ro/main/i-conditii-de-calatorie-in--din-romania-pentru-cetateni-federatia-rusa-44451.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "schengen-common-rules-russians-serbia",
+      "country": "Шенген · общие правила",
+      "sources": [
+        {
+          "kind": "rules",
+          "title": "Еврокомиссия: подача на шенгенскую визу",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "law",
+          "title": "Визовый кодекс ЕС",
+          "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11/eng",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "law",
+          "title": "Рекомендации ЕС C(2026) 9300",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-17507-2026-INIT/en/pdf",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "law",
+          "title": "Решение CFSP 2026/2848",
+          "url": "https://eur-lex.europa.eu/eli/dec/2026/2848/oj/eng",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Согласованный чеклист Сербии",
+          "url": "https://ambbelgrado.esteri.it/wp-content/uploads/2026/11/Serbia_EN.pdf",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Еврокомиссия: временный пограничный контроль",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/temporary-reintroduction-border-control_en",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Калькулятор 90/180",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "EES: остаток разрешённого пребывания",
+          "url": "https://travel-europe.europa.eu/ees/check-how-long-you-can-stay",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "Еврокомиссия: Шенген",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen_en",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "slovakia-tourist-visa-russians-serbia",
+      "country": "Словакия",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Словакии в Белграде: визы",
+          "url": "https://www.mzv.sk/web/belehrad-en/services/visa_information",
+          "contact": {
+            "address": "Bulevar umetnosti 18, Novi Beograd",
+            "email": "cons.beograd@mzv.sk",
+            "phone": "+381 11 222 3800",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Белград: формы заявлений",
+          "url": "https://www.mzv.sk/web/belehrad-en/services/visa-application-forms",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "МИД: визы иностранцам",
+          "url": "https://www.mzv.sk/en/services/information-for-foreigners/visas-for-foreigners-to-enter-sr",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Национальная виза",
+          "url": "https://www.mzv.sk/en/services/information-for-foreigners/national-visa",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "ВНЖ",
+          "url": "https://www.mzv.sk/en/web/en/visa-and-services/residence-of-foreign-nationals-in-slovakia",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "contact",
+          "title": "Посольство Словакии: контакты",
+          "url": "https://www.mzv.sk/web/belehrad-en/contact_us",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        }
+      ]
+    },
+    {
+      "article": "slovenia-tourist-visa-russians-serbia",
+      "country": "Словения",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Словении в Белграде: визовая информация",
+          "url": "https://www.gov.si/en/representations/embassy-belgrade/visa-information-of-the-embassy-belgrade/",
+          "contact": {
+            "address": "Dositejeva 41, 11158 Beograd",
+            "email": "consular.belgrade@gov.si",
+            "phone": "+381 11 303 8470",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Визовый отдел на словенском: контакты и часы",
+          "url": "https://www.gov.si/predstavnistva/veleposlanistvo-beograd/vizumske-informacije-veleposlanistva-beograd/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "migration",
+          "title": "Въезд и проживание",
+          "url": "https://www.gov.si/en/topics/entry-and-residence/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "Внутренний пограничный контроль",
+          "url": "https://www.gov.si/en/registries/projects/zacasni-nadzor-na-notranji-meji/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Digital nomad: официальный анонс",
+          "url": "https://www.gov.si/en/news/2025-11-21-temporary-residence-permit-for-digital-nomads",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "spain-tourist-visa-russians-serbia",
+      "country": "Испания",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Испании в Белграде: визы C",
+          "url": "https://www.exteriores.gob.es/Embajadas/belgrado/sr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+          "contact": {
+            "address": "Prote Mateje 45, 11000 Beograd",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Белград: запись на визы",
+          "url": "https://www.exteriores.gob.es/Embajadas/belgrado/sr/ServiciosConsulares/Paginas/Consular/Uputstvo-za-zakazivanje-termina-za-vizu.aspx",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Консульский статус",
+          "url": "https://sutramiteconsular.maec.es/Home.aspx",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "entry",
+          "title": "МВД: условия въезда",
+          "url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/extranjeria/regimen-general/entrada-requisitos-y-condiciones/index.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Белград: digital nomad",
+          "url": "https://www.exteriores.gob.es/Embajadas/belgrado/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Serbia&scd=25&scs=Visado+de+residencia+para+teletrabajo+%28n%C3%B3mada+digital%29",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Белград: национальная виза для учёбы",
+          "url": "https://www.exteriores.gob.es/Embajadas/belgrado/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Serbia&scd=25&scs=Visados+Nacionales+-+Visado+de+estudios",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "contact",
+          "title": "Посольство Испании: адрес, часы, контакты",
+          "url": "https://www.exteriores.gob.es/Embajadas/belgrado/sr/Embajada/Paginas/Horario,-localizaci%c3%b3n-y-contacto.aspx",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        }
+      ]
+    },
+    {
+      "article": "sweden-tourist-visa-russians-serbia",
+      "country": "Швеция",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Компетентное посольство в Скопье",
+          "url": "https://www.swedenabroad.se/en/embassies/north-macedonia-skopje/",
+          "note": "Рассмотрение C для заявителей из Сербии через Скопье; сверять действующую юрисдикцию.",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Подача визы C: Скопье",
+          "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/north-macedonia/going-to-sweden/apply-for-a-visa/how-to-apply/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "visa-centre",
+          "title": "VFS Global: Сербия",
+          "url": "https://visa.vfsglobal.com/srb/en/swe/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "VFS: Белград",
+          "url": "https://visa.vfsglobal.com/srb/en/swe/attend-centre/belgrade",
+          "contact": {
+            "address": "Omladinskih brigada 88A, Airport City, 11070 Beograd",
+            "phone": "+381 11 4221481",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "fees",
+          "title": "Сборы за визу",
+          "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/north-macedonia/going-to-sweden/apply-for-a-visa/fees/",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Migrationsverket: категории ВНЖ",
+          "url": "https://www.migrationsverket.se/en/you-want-to-apply",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "Migrationsverket: признание паспорта РФ",
+          "url": "https://www.migrationsverket.se/en/news/2026-09-21-russian-non-biometric-passports-will-no-longer-be-recognised-from-1-october.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "mission",
+          "title": "Посольство Швеции в Сербии: порядок для граждан третьих стран",
+          "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/serbia/going-to-sweden/visiting-sweden/information-for-third-country-nationals-in-serbia/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        }
+      ]
+    },
+    {
+      "article": "switzerland-tourist-visa-russians-serbia",
+      "country": "Швейцария",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство Швейцарии в Сербии",
+          "url": "https://www.eda.admin.ch/countries/serbia/en/home/vertretungen/botschaft.html",
+          "note": "Mutapova Str. 7, 3-й этаж, Белград (по справочнику; сверять официальный адрес).",
+          "contact": {
+            "address": "Mutapova 7, 3-й этаж, 11000 Beograd",
+            "email": "belgrade.visa@eda.admin.ch",
+            "phone": "+381 11 3065 815",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Посольство: визы и проживание",
+          "url": "https://www.schweiz-serbien.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Swiss Visa",
+          "url": "https://www.swiss-visa.ch/",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Шенгенские сборы",
+          "url": "https://www.schweiz-serbien.eda.admin.ch/en/schengen-visa-fees",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Национальная виза",
+          "url": "https://www.schweiz-serbien.eda.admin.ch/en/national-visa",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Сборы национальной визы",
+          "url": "https://www.schweiz-serbien.eda.admin.ch/en/national-visa-fees",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "SEM: граждане вне ЕС/ЕАСТ",
+          "url": "https://www.sem.admin.ch/en/non-eu-efta-nationals",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "united-kingdom-tourist-visa-russians-serbia",
+      "country": "Великобритания",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Британское посольство в Белграде",
+          "url": "https://www.gov.uk/world/organisations/british-embassy-belgrade/office/british-embassy-belgrade",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "visa-centre",
+          "title": "VFS Global: Сербия",
+          "url": "https://visa.vfsglobal.com/srb/en/gbr",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "rules",
+          "title": "Standard Visitor",
+          "url": "https://www.gov.uk/standard-visitor",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "portal",
+          "title": "Подача онлайн",
+          "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "contact",
+          "title": "UKVI: контакты",
+          "url": "https://www.gov.uk/contact-ukvi-inside-outside-uk",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "fees",
+          "title": "Таблица визовых сборов",
+          "url": "https://www.gov.uk/government/publications/visa-regulations-revised-table",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "migration",
+          "title": "Все маршруты въезда в Великобританию",
+          "url": "https://www.gov.uk/apply-to-come-to-the-uk",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    },
+    {
+      "article": "usa-tourist-visa-russians-serbia",
+      "country": "США",
+      "sources": [
+        {
+          "kind": "mission",
+          "title": "Посольство США в Сербии: визы",
+          "url": "https://rs.usembassy.gov/visas/",
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "contact",
+          "title": "Контакты посольства",
+          "url": "https://rs.usembassy.gov/contact/",
+          "contact": {
+            "address": "Bulevar kneza Aleksandra Karađorđevića 92, 11040 Beograd",
+            "email": "consbelgrade@state.gov",
+            "status": "from-current-guide-verify-before-use"
+          },
+          "cadence": "every-run",
+          "jurisdiction": "serbia-or-competent-mission"
+        },
+        {
+          "kind": "portal",
+          "title": "Визовый сервис Сербия",
+          "url": "https://www.ustraveldocs.com/rs/en/renew-visa",
+          "cadence": "reference",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Госдепартамент: Visitor Visa",
+          "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "news",
+          "title": "Госдепартамент: визовые новости",
+          "url": "https://travel.state.gov/content/travel/en/News/visas-news.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "fees",
+          "title": "Госдепартамент: тарифы",
+          "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        },
+        {
+          "kind": "rules",
+          "title": "Очереди посольств",
+          "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html",
+          "cadence": "every-run",
+          "jurisdiction": "official-general-or-serbia-specific"
+        }
+      ]
+    }
+  ]
+}

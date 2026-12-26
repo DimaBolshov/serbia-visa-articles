@@ -78,8 +78,10 @@ jobs:
         env:
           SITE_URL: ${{ steps.project.outputs.url }}
         run: |
+          python3 scripts/editorial_registry.py validate
           bun run build
           bun scripts/check-reader.mjs
+          test ! -e dist/internal && test ! -e dist/editorial-sources.json
       - name: Publish static site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
