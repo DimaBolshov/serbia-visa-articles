@@ -238,7 +238,7 @@
   if (typeof fetch !== "function" || document.documentElement.dataset.pageviewSent) return;
   document.documentElement.dataset.pageviewSent = "true";
   const path = location.pathname;
-  if (path !== "/" && path !== "/index.html" && !["/providers","/providers/","/providers.html"].includes(path) && !/^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.html|\/)?$/.test(path)) return;
+  if (path !== "/" && path !== "/index.html" && !["/providers","/providers/","/providers.html","/news","/news/","/news.html"].includes(path) && !/^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.html|\/)?$/.test(path)) return;
   // Wait until a real page has loaded, not a hidden prerender.
   const send = () => {
     fetch("/api/pageview", {method:"POST", headers:{"Content-Type":"application/json"},
