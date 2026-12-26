@@ -142,6 +142,9 @@ jobs:
           index = fetch(root + "/")
           assert "visa-tourism" in index and "visa-business" in index, "Missing category links"
           assert root + "/" in index, "Incorrect canonical URL"
+          assert "Последние изменения" in index and 'href="news.html"' in index, "News preview missing"
+          news = fetch(root + "/news.html")
+          assert "Лента изменений" in news and 'class="news-item"' in news, "News archive missing"
           css = re.search(r'href="([^"]+\.css(?:\?[^"]*)?)"', index)
           assert css, "Missing stylesheet"
           from urllib.parse import urljoin
@@ -149,7 +152,8 @@ jobs:
           italy = next(pathlib.Path("dist/articles").glob("italy-*.html"))
           article = fetch(root + "/articles/" + italy.name)
           assert 'id="visa-business"' in article and 'id="visa-national"' in article
-          assert root + "/articles/" in fetch(root + "/sitemap.xml")
+          sitemap = fetch(root + "/sitemap.xml")
+          assert root + "/articles/" in sitemap and root + "/news.html" in sitemap
           print("Verified home page, CSS, Italy visa categories, and sitemap at", root)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               out.write("Published and verified: " + root + "\n")

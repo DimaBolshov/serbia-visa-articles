@@ -597,3 +597,32 @@ body { font-size:16px; line-height:1.65; }
   .unique-consent-actions { max-width:none; width:100%; }
   .unique-consent-actions button { flex:1 1 140px; }
 }
+
+/* Compact editorial update feed: date, article, one short plain-text summary. */
+.site-nav { display:flex; align-items:center; gap:8px; }
+.news-nav-link { display:inline-flex; align-items:center; min-height:44px; padding:6px 10px; font-size:.9rem; line-height:1.25; font-weight:700; text-decoration:none; border-radius:8px; }
+.news-nav-link:hover,.news-nav-link[aria-current="page"] { background:var(--accent-soft); }
+.news-preview { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 18px; margin:0 0 20px; }
+.news-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.news-heading h2 { margin:0; font-size:1.12rem; line-height:1.4; }
+.news-heading > a { font-size:.9rem; font-weight:600; white-space:nowrap; }
+.news-list { list-style:none; padding:0; margin:0; }
+.news-item { display:grid; grid-template-columns:140px minmax(0,1fr); gap:12px; align-items:baseline; padding:11px 0; border-top:1px solid var(--border); line-height:1.45; }
+.news-preview .news-item:first-child { border-top:0; }
+.news-date { color:var(--muted); font-size:.8rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.news-body { min-width:0; }
+.news-country { font-size:.98rem; font-weight:750; overflow-wrap:anywhere; }
+.news-summary { margin:2px 0 0; font-size:.9rem; overflow-wrap:anywhere; }
+.news-empty { color:var(--muted); margin:12px 0 0; }
+.news-page { max-width:780px; padding-top:18px; }
+.news-page .hero { padding:18px 0 8px; }
+.news-page .news-list { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:4px 18px; }
+.news-page .news-item:first-child { border-top:0; }
+@media(max-width:520px) {
+  .site-header .bar { flex-wrap:wrap; justify-content:space-between; padding-top:8px; padding-bottom:8px; gap:4px 10px; }
+  .site-header .site-nav { flex-wrap:wrap; gap:4px; }
+  .news-nav-link { font-size:.8rem; padding:6px 9px; }
+  .news-preview { padding:12px 14px; }
+  .news-item { grid-template-columns:minmax(0,1fr); gap:3px; padding:10px 0; }
+  .news-page .news-list { padding:4px 14px; }
+}

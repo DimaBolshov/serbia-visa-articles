@@ -2,6 +2,7 @@
 import { Marked } from "marked";
 import { readerContent, legacyReader, categories, hasNomad } from "./reader.mjs";
 import { renderTimeline } from "./timeline.mjs";
+import { validateNews, newsList, HOME_NEWS_LIMIT } from "./news.mjs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
@@ -254,7 +255,7 @@ function layout({ title, description, base, canonical, ogType, content, assetV, 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="${base || "./"}">${esc(SITE_TITLE)}</a>
-    <nav class="site-nav" aria-label="Разделы справочника"><a class="provider-link" href="${base}providers.html">Помогаторы</a></nav>
+    <nav class="site-nav" aria-label="Разделы справочника"><a class="news-nav-link" href="${base}news.html"${bodyClass === "page-news" ? ' aria-current="page"' : ""}>Новости</a><a class="provider-link" href="${base}providers.html">Помогаторы</a></nav>
   </div>
 </header>
 <aside class="site-notice" aria-label="Статус информации"><div class="wrap"><strong>Неофициальный справочник.</strong> Проверяйте первоисточники. <a href="#disclaimer">Об ограничении ответственности</a></div></aside>
@@ -306,7 +307,7 @@ ${side}
   });
 }
 
-function indexPage(articles, assetV) {
+function indexPage(articles, news, assetV) {
   const cards = articles.map((a) => {
     const url = `articles/${esc(a.slug)}.html`;
     const chips = a.kinds.map(kind=>`<a class="index-chip" href="${url}#visa-${kind}" aria-label="${esc(a.country)}: ${esc(categories[kind].name)}">${esc(categories[kind].name)}${kind==='nomad'&&hasNomad(a.prefix)?' · есть режим':''}</a>`).join("");
@@ -326,6 +327,9 @@ function indexPage(articles, assetV) {
     </div>
     <p class="filter-caption">Фильтры по разделам шенгенских гайдов. Доступность визы для конкретного заявителя проверяйте в статье.</p><div class="filters" aria-label="Фильтр по категориям"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="tourism" aria-pressed="false">Туризм C</button><button data-filter="business" aria-pressed="false">Бизнес C</button><button data-filter="national" aria-pressed="false">D / ВНЖ</button><button data-filter="nomad" aria-pressed="false">Есть nomad-режим</button></div>
   </section>
+  <section class="news-preview" aria-labelledby="latest-news"><div class="news-heading"><h2 id="latest-news">Последние изменения</h2><a href="news.html">Все новости →</a></div>
+    ${newsList(news, {limit: HOME_NEWS_LIMIT})}
+  </section>
   <ul class="cards" id="cards">
 ${cards}
   </ul>
@@ -344,6 +348,15 @@ ${cards}
     content,
     assetV,
   });
+}
+
+function newsPage(news, assetV) {
+  const content = `<main id="main" class="wrap news-page">
+    <nav class="crumbs" aria-label="Навигация"><a href="./">← Все страны и направления</a></nav>
+    <section class="hero"><h1>Новости</h1><p class="hero-text">Что изменилось в справочнике. Кратко, с датой обновления и ссылкой на полную статью.</p></section>
+    <section aria-label="Лента изменений">${newsList(news)}</section>
+  </main>`;
+  return layout({title:"Новости", description:"Краткая хронология актуальных изменений визового справочника.", base:"", canonical:`${SITE_URL}/news.html`, ogType:"website", content, assetV, bodyClass:"page-news"});
 }
 
 async function providerPage(assetV) {
@@ -385,13 +398,16 @@ for (const f of files) articles.push(await buildArticle(f));
 articles.sort((a, b) => a.country.localeCompare(b.country, "ru"));
 
 for (const a of articles) await writeFile(path.join(OUT, "articles", `${a.slug}.html`), articlePage(a, assetV));
-await writeFile(path.join(OUT, "index.html"), indexPage(articles, assetV));
+const news = validateNews(JSON.parse(await readFile(path.join(ROOT, "news.json"), "utf8")), articles);
+await writeFile(path.join(OUT, "index.html"), indexPage(articles, news, assetV));
+await writeFile(path.join(OUT, "news.html"), newsPage(news, assetV));
 await writeFile(path.join(OUT, "404.html"), notFoundPage(assetV));
 await writeFile(path.join(OUT, "providers.html"), await providerPage(assetV));
 await writeFile(path.join(OUT, ".nojekyll"), "");
 await writeFile(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: new Date(Math.max(...articles.map((a) => +a.latestUpdated))) },
+  { loc: `${SITE_URL}/news.html`, lastmod: new Date(news[0]?.date || "2026-12-25") },
   { loc: `${SITE_URL}/providers.html`, lastmod: new Date("2026-12-25T00:00:00Z") },
   ...articles.map((a) => ({ loc: `${SITE_URL}/articles/${a.slug}.html`, lastmod: a.latestUpdated })),
 ];

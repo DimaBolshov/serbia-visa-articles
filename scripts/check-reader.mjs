@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { validateNews, newsList, HOME_NEWS_LIMIT } from './news.mjs';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'dist');
@@ -12,12 +13,34 @@ const checkPublicPage=(html,label)=>{
  assert.ok(html.includes('id="disclaimer"') && html.includes('Ограничение ответственности') && html.includes('href="#disclaimer"'),`Missing disclaimer in ${label}`);
 };
 checkPublicPage(index,'index.html');
+const newsPage=await readFile(path.join(out,'news.html'),'utf8');
+checkPublicPage(newsPage,'news.html');
+const newsRaw=JSON.parse(await readFile(path.join(root,'news.json'),'utf8'));
+const known=files.map(f=>({slug:f.replace(/\.html$/,''),country:'Страна'}));
+const news=validateNews(newsRaw,known);
+assert.ok(newsPage.includes('Новости') && newsPage.includes('Лента изменений'));
+assert.ok(index.includes('Последние изменения') && index.includes('href="news.html"'));
+assert.equal((newsPage.match(/class="news-item"/g)||[]).length,news.length);
+assert.equal((index.match(/class="news-item"/g)||[]).length,Math.min(news.length,HOME_NEWS_LIMIT));
+assert.ok((await readFile(path.join(out,'sitemap.xml'),'utf8')).includes('/news.html'));
+for(const entry of news) {
+  assert.ok(newsPage.includes('href="articles/'+entry.article+'.html"'));
+  assert.ok(newsPage.includes('datetime="'+entry.date+'"'));
+}
+assert.ok(news.every((entry,i)=>!i||news[i-1].date>=entry.date));
+const example={date:'2026-12-25',article:known[0].slug,summary:'а'.repeat(160)};
+assert.equal(validateNews([example],known).length,1);
+for(const invalid of [{...example,summary:'а'.repeat(161)},{...example,date:'2026-02-30'},{...example,article:'../x'},{...example,summary:'<script>'},{...example,summary:'https://example.com/'},{...example,extra:true}]) assert.throws(()=>validateNews([invalid],known));
+assert.throws(()=>validateNews([example,example],known));
+assert.ok(newsList(validateNews([{...example,summary:'A & B'}],known)).includes('A &amp; B'));
+console.log('PASS: news archive, homepage preview, links, date, length and text validation.');
 checkPublicPage(await readFile(path.join(out,'404.html'),'utf8'),'404.html');
 let categoryPages=0, directLinks=0;
 const categoryKeys=['tourism','business','national','nomad'];
 for(const file of files){
  const html=await readFile(path.join(out,'articles',file),'utf8');
  checkPublicPage(html,file);
+ assert.ok(html.includes('href="../news.html"'),`Missing news navigation in ${file}`);
  assert.ok(html.includes('Последнее обновление:') && html.includes('Исходный') && html.includes('data-month="2026-10"') && html.includes('data-month="2026-11"') && html.includes('data-month="2026-12"'),`Missing update chronology in ${file}`);
  assert.ok(html.includes('Практика чата:') && html.includes('Практика заявителей — 1–25 декабря 2026'),`Missing December review in ${file}`);
  assert.ok(html.includes('fresh-chat'),`December review is not highlighted in ${file}`);
